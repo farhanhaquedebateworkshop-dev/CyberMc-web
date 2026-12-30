@@ -1,31 +1,2385 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CyberMc — Minecraft Survival, SMP &amp; Skyblock</title>
-    <meta name="description" content="CyberMc runs Survival SMP, Skyblock, and Creative plots on Minecraft 1.21.1 with fair rules, cosmetic points, and Google Pay, Crypto, and Tebex checkout." />
-    <meta property="og:title" content="CyberMc — Minecraft Survival, SMP &amp; Skyblock" />
-    <meta property="og:description" content="Survival SMP, Skyblock, and Creative plots on Minecraft 1.21.1 with fair rules and transparent support options." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('cybermc-theme');
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (saved === 'dark' || (!saved && prefersDark)) {
-            document.documentElement.classList.add('dark');
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CyberMc — Survival, SMP &amp; Skyblock Minecraft Server</title>
+<meta name="description" content="CyberMc runs long-term Minecraft 1.21.1 Survival SMP and seasonal Skyblock with fair rules, cosmetic Points, and Google Pay, Crypto, and Tebex checkout." />
+<meta property="og:title" content="CyberMc — Survival, SMP &amp; Skyblock" />
+<meta property="og:description" content="Survival SMP and Skyblock on Minecraft 1.21.1 with transparent ranks, cosmetic Points, and fair rules." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.143.0/build/three.module.js",
+    "three/examples/jsm/": "https://unpkg.com/three@0.143.0/examples/jsm/"
+  }
+}
+</script>
+
+<script>
+  (function () {
+    try {
+      if (localStorage.getItem('cybermc-theme') === 'light') {
+        document.documentElement.classList.add('light');
+      }
+      if (localStorage.getItem('cybermc-perf-mode') === '1') {
+        document.documentElement.classList.add('perf-mode');
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<style>
+:root{
+  --bg:#04060f; --bg-2:#060a18; --ink:#f3f6ff; --muted:#9aa6c4; --muted-2:#7684a6;
+  --line:rgba(150,175,230,.12); --line-strong:rgba(150,175,230,.24);
+  --accent:#5df0a8; --accent-2:#2fd38a; --accent-ink:#032018;
+  --glass:rgba(12,18,38,.55); --glass-2:rgba(16,24,48,.68);
+  --glass-solid:rgba(10,16,34,.94);
+  --input-bg:rgba(4,6,15,.72);
+  --scrim:radial-gradient(125% 62% at 50% -10%, rgba(4,6,15,.82) 0%, rgba(4,6,15,.28) 44%, transparent 68%);
+  --radius:18px; --radius-lg:26px; --maxw:1180px;
+  --shadow:0 30px 80px -30px rgba(0,0,0,.75);
+  --font:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+}
+
+/* Light mode variant preserving exact Ascend layout, glassmorphism & animations */
+html.light{
+  --bg:#eaf0fa; --bg-2:#dde6f5; --ink:#0c1426; --muted:#384664; --muted-2:#566582;
+  --line:rgba(18,34,68,.12); --line-strong:rgba(18,34,68,.22);
+  --accent:#0f8c54; --accent-2:#0a6e41; --accent-ink:#ffffff;
+  --glass:rgba(246,249,255,.72); --glass-2:rgba(255,255,255,.84);
+  --glass-solid:rgba(248,251,255,.96);
+  --input-bg:rgba(255,255,255,.92);
+  --scrim:radial-gradient(125% 62% at 50% -10%, rgba(234,240,250,.88) 0%, rgba(234,240,250,.46) 44%, rgba(234,240,250,.12) 70%);
+  --shadow:0 24px 64px -28px rgba(15,30,64,.22);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;transition:background .3s ease,color .3s ease}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit}
+
+/* Lenis */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* staggered scroll-reveal (release will-change once settled) */
+[data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .65s cubic-bezier(.22,.7,.2,1),transform .65s cubic-bezier(.22,.7,.2,1);transition-delay:var(--rd,0ms);will-change:opacity,transform}
+[data-reveal].in{opacity:1;transform:none;will-change:auto}
+
+/* fixed WebGL planet behind everything, never grabs pointer/scroll */
+.planet-canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none;transition:opacity .35s ease}
+html.light .planet-canvas{opacity:.42}
+.light-veil{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg, rgba(234,240,250,.55), rgba(220,231,248,.35));opacity:0;transition:opacity .35s ease}
+html.light .light-veil{opacity:1}
+
+.page{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+.main-content{flex:1}
+.section{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:clamp(64px,10vw,136px) 24px}
+html.perf-mode .section{content-visibility:auto;contain-intrinsic-size:auto 460px}
+.page-section{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:clamp(44px,6vw,76px) 24px clamp(64px,9vw,112px)}
+
+/* SPA view visibility */
+.view{display:none}
+.view.active{display:block}
+
+.eyebrow{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+.section-head{max-width:680px;margin:0 auto clamp(40px,5.5vw,72px);text-align:center}
+.page-head{max-width:680px;margin-bottom:clamp(32px,4.5vw,52px)}
+.section-head h2,.showcase-copy h2,.cta-card h2,.page-head h1{font-size:clamp(30px,4.4vw,50px);font-weight:800;line-height:1.06;letter-spacing:-.025em;text-shadow:0 2px 40px rgba(0,0,0,.5)}
+html.light .section-head h2,html.light .showcase-copy h2,html.light .cta-card h2,html.light .page-head h1,html.light .hero-title{text-shadow:none}
+.section-head p,.page-head p{margin-top:16px;color:var(--muted);font-size:17px;line-height:1.65;text-shadow:0 1px 24px rgba(0,0,0,.45)}
+html.light .section-head p,html.light .page-head p,html.light .hero-sub,html.light .showcase-copy p{text-shadow:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:inherit;font-size:15px;font-weight:600;padding:12px 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .25s ease,background .2s ease,border-color .2s ease;white-space:nowrap}
+.btn svg{width:17px;height:17px;flex-shrink:0}
+.btn-primary{color:var(--accent-ink);background:linear-gradient(180deg,var(--accent),var(--accent-2));box-shadow:0 10px 30px -8px rgba(93,240,168,.48),inset 0 1px 0 rgba(255,255,255,.35)}
+html.light .btn-primary{box-shadow:0 10px 24px -10px rgba(15,140,84,.48)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px -8px rgba(93,240,168,.65)}
+.btn-outline{color:var(--ink);background:rgba(255,255,255,.04);border-color:var(--line-strong);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+html.light .btn-outline{background:rgba(255,255,255,.65)}
+.btn-outline:hover{background:rgba(255,255,255,.10);transform:translateY(-2px)}
+html.light .btn-outline:hover{background:rgba(255,255,255,.92)}
+.btn-ghost{color:var(--ink);background:rgba(255,255,255,.05);border-color:var(--line-strong);padding:9px 16px;font-size:14px}
+html.light .btn-ghost{background:rgba(255,255,255,.65)}
+.btn-ghost:hover{background:rgba(255,255,255,.11)}
+.btn-icon{width:38px;height:38px;padding:0;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.05);border:1px solid var(--line-strong);cursor:pointer;transition:background .2s ease,border-color .2s ease}
+html.light .btn-icon{background:rgba(255,255,255,.7)}
+.btn-icon:hover{background:rgba(255,255,255,.12)}
+.btn-icon svg{width:17px;height:17px}
+.btn-icon.perf-active{color:var(--accent);border-color:var(--accent);background:rgba(93,240,168,.12)}
+html.light .btn-icon.perf-active{background:rgba(15,140,84,.12)}
+.perf-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.perf-switch{position:relative;width:44px;height:24px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(255,255,255,.08);cursor:pointer;flex-shrink:0;transition:background .2s ease,border-color .2s ease;padding:0}
+html.light .perf-switch{background:rgba(15,30,64,.12)}
+.perf-switch::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--ink);transition:transform .2s ease,background .2s ease}
+.perf-switch[aria-checked="true"]{background:var(--accent);border-color:var(--accent)}
+.perf-switch[aria-checked="true"]::after{transform:translateX(20px);background:var(--accent-ink)}
+.btn:focus-visible,.btn-icon:focus-visible,.perf-switch:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* TOP NAV (fixed subtle glass bar on inner pages + clean over hero) */
+.nav-wrap{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(4,6,15,.46);border-bottom:1px solid var(--line);transition:background .3s ease,border-color .3s ease}
+html.light .nav-wrap{background:rgba(234,240,250,.72)}
+.nav{
+  width:100%;
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:16px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  font-weight:800;
+  font-size:18px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  flex-shrink:0;
+  cursor:pointer;
+  background:none;
+  border:none;
+}
+.brand-mark{
+  color:var(--accent);
+  font-size:13px;
+  line-height:1;
+  transform:translateY(-1px);
+  display:inline-block;
+}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:26px;
+  font-size:14.5px;
+  color:var(--muted);
+}
+.nav-link{
+  background:none;
+  border:none;
+  color:var(--muted);
+  font-size:14.5px;
+  font-weight:500;
+  cursor:pointer;
+  padding:6px 0;
+  position:relative;
+  white-space:nowrap;
+  transition:color .2s ease;
+}
+.nav-link:hover,.nav-link.active{color:var(--ink)}
+.nav-link::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:0;height:2px;
+  background:var(--accent);
+  opacity:0;
+  transform:scaleX(.6);
+  transition:opacity .2s ease,transform .2s ease;
+}
+.nav-link.active::after{opacity:1;transform:scaleX(1)}
+.nav-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.cart-count{font-family:var(--mono);font-size:12px;padding-left:8px;border-left:1px solid var(--line-strong);font-variant-numeric:tabular-nums}
+.mobile-toggle{display:none}
+.mobile-nav{display:none;flex-direction:column;gap:4px;padding:12px 20px 18px;border-top:1px solid var(--line)}
+.mobile-nav.open{display:flex}
+.mobile-nav button{text-align:left;background:none;border:none;padding:11px 12px;border-radius:10px;font-size:15px;color:var(--muted);cursor:pointer}
+.mobile-nav button.active,.mobile-nav button:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+html.light .mobile-nav button.active,html.light .mobile-nav button:hover{background:rgba(18,34,68,.06)}
+
+/* SECTION 1: HERO */
+.hero{
+  position:relative;
+  min-height:calc(100vh - 72px);
+  display:flex;
+  flex-direction:column;
+  background:var(--scrim);
+}
+.hero-inner{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:48px 24px 0;
+  transform:translateY(-8vh);
+}
+.hero-title{
+  font-size:clamp(34px,5.2vw,62px);
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:-.03em;
+  max-width:16ch;
+  text-shadow:0 2px 50px rgba(0,0,0,.55);
+}
+.hero-title em{
+  font-style:normal;
+  background:linear-gradient(180deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero-sub{
+  margin-top:22px;
+  max-width:580px;
+  font-size:clamp(16px,2vw,19px);
+  line-height:1.6;
+  color:var(--muted);
+  text-shadow:0 1px 24px rgba(0,0,0,.6);
+}
+.hero-actions{
+  margin-top:34px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.ip-bar{
+  margin-top:26px;
+  display:inline-flex;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  justify-content:center;
+  padding:10px 18px;
+  border-radius:999px;
+  background:var(--glass);
+  border:1px solid var(--line-strong);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  font-size:13.5px;
+}
+.ip-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:none;
+  border:none;
+  color:var(--ink);
+  font-family:var(--mono);
+  font-size:13px;
+  cursor:pointer;
+}
+.ip-btn span.ip-lbl{font-family:var(--font);color:var(--muted);font-size:12.5px}
+.ip-btn:hover{color:var(--accent)}
+.ip-sep{color:var(--line-strong)}
+
+.realm-strip{
+  text-align:center;
+  padding:0 24px clamp(32px,5vw,56px);
+}
+.realm-strip-label{
+  font-size:12px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted-2);
+  margin-bottom:16px;
+}
+.realm-strip-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:clamp(20px,4vw,46px);
+  max-width:var(--maxw);
+  margin:0 auto;
+  font-size:15px;
+  font-weight:600;
+  color:var(--muted);
+}
+
+/* CARDS (reusing Ascend glass + hover glow) */
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+
+.card{
+  position:relative;
+  overflow:hidden;
+  padding:28px;
+  border-radius:var(--radius);
+  background:var(--glass);
+  border:1px solid var(--line);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  transition:transform .25s ease,border-color .25s ease,background .25s ease;
+  display:flex;
+  flex-direction:column;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(120% 120% at 0% 0%, rgba(93,240,168,.08), transparent 45%);
+  opacity:0;
+  transition:opacity .3s ease;
+  pointer-events:none;
+}
+.card:hover{
+  transform:translateY(-4px);
+  border-color:var(--line-strong);
+  background:var(--glass-2);
+}
+.card:hover::before{opacity:1}
+.card-icon{
+  position:relative;
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--accent);
+  background:rgba(93,240,168,.1);
+  border:1px solid rgba(93,240,168,.2);
+  margin-bottom:18px;
+}
+html.light .card-icon{background:rgba(15,140,84,.09);border-color:rgba(15,140,84,.22)}
+.card-icon svg{width:21px;height:21px}
+.card h3{position:relative;font-size:19px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
+.card p{position:relative;font-size:14.5px;line-height:1.62;color:var(--muted)}
+.card-meta{position:relative;margin-top:auto;padding-top:16px;font-size:12.5px;color:var(--muted-2);border-top:1px solid var(--line)}
+
+/* Price typography */
+.price-row{position:relative;display:flex;align-items:baseline;gap:8px;margin:10px 0 12px}
+.price-val{font-family:var(--mono);font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,var(--ink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.price-sub{font-size:13px;color:var(--muted-2)}
+.perk-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin:16px 0;font-size:14px;color:var(--muted);line-height:1.45;position:relative}
+.perk-list li{padding-left:16px;position:relative}
+.perk-list li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+
+/* SHOWCASE DASHBOARD (exact Ascend grow/fill animations) */
+.showcase-grid{
+  display:grid;
+  grid-template-columns:1fr 1.05fr;
+  gap:clamp(36px,6vw,72px);
+  align-items:center;
+}
+.showcase-copy p{
+  margin-top:18px;
+  margin-bottom:30px;
+  font-size:17px;
+  line-height:1.65;
+  color:var(--muted);
+  max-width:480px;
+  text-shadow:0 1px 24px rgba(0,0,0,.5);
+}
+.dashboard{
+  position:relative;
+  padding:24px;
+  border-radius:var(--radius-lg);
+  background:var(--glass-2);
+  border:1px solid var(--line-strong);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+.dashboard::after{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border-radius:inherit;
+  padding:1px;
+  background:linear-gradient(160deg, rgba(93,240,168,.35), transparent 40%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  pointer-events:none;
+}
+.dash-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.dash-title{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.dash-tag{font-size:12px;font-weight:600;color:var(--accent);background:rgba(93,240,168,.1);border:1px solid rgba(93,240,168,.24);padding:4px 10px;border-radius:999px}
+.dash-bars{
+  display:flex;
+  align-items:flex-end;
+  gap:10px;
+  height:148px;
+  padding:16px;
+  background:rgba(0,0,0,.25);
+  border:1px solid var(--line);
+  border-radius:14px;
+  margin-bottom:22px;
+}
+html.light .dash-bars{background:rgba(15,30,64,.05)}
+.dash-bar{
+  flex:1;
+  height:var(--h,60%);
+  background:linear-gradient(180deg,var(--accent),rgba(47,211,138,.25));
+  border-radius:6px 6px 3px 3px;
+  transform-origin:bottom;
+  transform:scaleY(0);
+}
+.dashboard.in .dash-bar{animation:grow .7s cubic-bezier(.22,.7,.2,1) forwards;animation-delay:var(--bd,0ms)}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.dash-rows{display:flex;flex-direction:column;gap:14px}
+.dash-row{display:grid;grid-template-columns:150px 1fr 44px;align-items:center;gap:12px;font-size:13.5px;color:var(--muted)}
+.dash-track{height:8px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+html.light .dash-track{background:rgba(15,30,64,.09)}
+.dash-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--accent-2),var(--accent))}
+.dashboard.in .dash-fill,.funding-panel.in .dash-fill{animation:fill .85s cubic-bezier(.22,.7,.2,1) .25s forwards}
+@keyframes fill{from{width:0}to{width:var(--w,50%)}}
+.dash-pct{font-family:var(--mono);font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+
+/* Segmented controls */
+.seg{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--line-strong);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.seg button{border:none;background:none;padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer;transition:background .2s ease,color .2s ease;white-space:nowrap}
+.seg button.active{background:linear-gradient(180deg,var(--accent),var(--accent-2));color:var(--accent-ink)}
+
+/* Tables */
+.table-card{border-radius:var(--radius-lg);background:var(--glass-2);border:1px solid var(--line-strong);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow:hidden;box-shadow:var(--shadow)}
+.table-head{padding:22px 24px;border-bottom:1px solid var(--line)}
+.table-head h2,.table-head h3{font-size:19px;font-weight:700}
+.table-head p{font-size:14px;color:var(--muted);margin-top:4px}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+th,td{padding:14px 20px;border-bottom:1px solid var(--line)}
+th{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2)}
+tr:last-child td{border-bottom:none}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* Rules layout */
+.rules-layout{display:grid;grid-template-columns:250px 1fr;gap:28px;align-items:start}
+.rules-toc{position:sticky;top:92px;padding:18px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.rules-toc p{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);margin-bottom:12px}
+.rules-toc button{display:block;width:100%;text-align:left;background:none;border:none;padding:8px 10px;border-radius:10px;font-size:13.5px;color:var(--muted);cursor:pointer;transition:background .2s ease,color .2s ease}
+.rules-toc button:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+html.light .rules-toc button:hover{background:rgba(15,30,64,.06)}
+.rule-block{padding:28px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);margin-bottom:18px;scroll-margin-top:96px}
+.rule-block h2{font-size:21px;font-weight:700;margin-bottom:6px}
+.rule-block h2 span{color:var(--accent);font-family:var(--mono);font-size:16px;margin-right:8px}
+.rule-intro{font-size:14.5px;color:var(--muted);margin-bottom:18px}
+.clause{padding:14px 0;border-top:1px solid var(--line)}
+.clause h3{font-size:15.5px;font-weight:600;margin-bottom:5px}
+.clause p{font-size:14px;line-height:1.62;color:var(--muted)}
+
+/* FAQ accordion */
+.faq-list{border-radius:var(--radius-lg);background:var(--glass);border:1px solid var(--line-strong);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow:hidden;max-width:860px}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item:last-child{border-bottom:none}
+.faq-btn{width:100%;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:none;border:none;text-align:left;cursor:pointer;transition:background .2s ease}
+.faq-btn:hover{background:rgba(255,255,255,.04)}
+html.light .faq-btn:hover{background:rgba(15,30,64,.04)}
+.faq-cat{display:block;font-size:12px;color:var(--accent);font-weight:600;margin-bottom:4px}
+.faq-q{font-size:16px;font-weight:600;color:var(--ink)}
+.faq-chev{width:18px;height:18px;color:var(--muted);flex-shrink:0;transition:transform .22s ease}
+.faq-item.open .faq-chev{transform:rotate(180deg);color:var(--accent)}
+.faq-ans{display:none;padding:0 24px 20px;font-size:14.5px;line-height:1.65;color:var(--muted);max-width:740px}
+.faq-item.open .faq-ans{display:block}
+
+/* CTA + FOOTER */
+.cta-card{
+  margin:0 auto;
+  text-align:center;
+  max-width:760px;
+  padding:clamp(44px,6vw,74px) clamp(24px,5vw,60px);
+  border-radius:var(--radius-lg);
+  background:radial-gradient(120% 140% at 50% 0%, rgba(93,240,168,.12), transparent 55%), var(--glass-2);
+  border:1px solid var(--line-strong);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+.cta-card p{margin:18px auto 32px;max-width:520px;font-size:17px;line-height:1.65;color:var(--muted)}
+.cta-card .hero-actions{margin-top:0}
+
+.footer-wrap{position:relative;z-index:1;max-width:var(--maxw);width:100%;margin:0 auto;padding:0 24px 48px}
+.footer{
+  display:flex;
+  justify-content:space-between;
+  gap:48px;
+  flex-wrap:wrap;
+  padding-top:44px;
+  border-top:1px solid var(--line);
+}
+.footer-brand{max-width:300px}
+.footer-brand p{margin-top:12px;font-size:14px;line-height:1.6;color:var(--muted)}
+.footer-cols{display:flex;gap:clamp(32px,6vw,72px);flex-wrap:wrap}
+.footer-col h4{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin-bottom:14px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.footer-col button,.footer-col a{background:none;border:none;font-size:14px;color:var(--muted);cursor:pointer;transition:color .2s ease;padding:0;text-align:left}
+.footer-col button:hover,.footer-col a:hover{color:var(--ink)}
+.copyright{text-align:center;margin-top:44px;font-size:13px;color:var(--muted-2)}
+
+/* Checkout & Payment Configuration Drawer */
+.drawer-backdrop{position:fixed;inset:0;z-index:60;display:none;justify-content:flex-end;background:rgba(4,6,15,.68);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.drawer-backdrop.open{display:flex}
+.drawer{width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;background:var(--glass-solid);border-left:1px solid var(--line-strong);box-shadow:var(--shadow)}
+.drawer-head{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.drawer-head h2{font-size:17px;font-weight:700}
+.drawer-tabs{padding:12px 24px;border-bottom:1px solid var(--line)}
+.drawer-tabs .seg{width:100%;display:grid;grid-template-columns:1fr 1fr}
+.drawer-body{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:18px}
+.drawer-foot{padding:16px 24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12.5px;color:var(--muted);font-weight:500}
+.field input,.field select{height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--input-bg);color:var(--ink);font-family:inherit;font-size:13.5px}
+.field input.mono,.field select.mono{font-family:var(--mono);font-size:12.5px}
+.sub-card{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font-size:13px}
+html.light .sub-card{background:rgba(15,30,64,.04)}
+.kv{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.kv span:first-child{color:var(--muted)}
+.cart-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.qty-btn{width:28px;height:28px;border-radius:8px;border:1px solid var(--line-strong);background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.qty-btn:hover{background:rgba(255,255,255,.08)}
+.code-box{padding:10px 12px;border-radius:8px;background:rgba(0,0,0,.3);font-family:var(--mono);font-size:11.5px;overflow-x:auto;white-space:nowrap;color:var(--accent)}
+html.light .code-box{background:rgba(15,30,64,.08);color:var(--accent-2)}
+.err-text{font-size:13px;color:#ff8484;font-weight:500}
+html.light .err-text{color:#b42318}
+.ok-text{font-size:13px;color:var(--accent);font-weight:600}
+
+/* Toast notification */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(16px);z-index:80;padding:10px 18px;border-radius:999px;background:var(--glass-solid);border:1px solid var(--line-strong);color:var(--ink);font-size:13.5px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Responsive (exact Ascend breakpoints) */
+@media (max-width:980px){
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .showcase-grid{grid-template-columns:1fr;text-align:center}
+  .showcase-copy p{margin-left:auto;margin-right:auto}
+  .rules-layout{grid-template-columns:1fr}
+  .rules-toc{position:static}
+}
+@media (max-width:820px){
+  .nav-links{display:none}
+  .mobile-toggle{display:inline-flex}
+  .nav{padding:14px 20px}
+}
+/* User-toggleable Performance mode: disable expensive blur passes & boost panel opacity */
+html.perf-mode .card,
+html.perf-mode .dashboard,
+html.perf-mode .table-card,
+html.perf-mode .cta-card,
+html.perf-mode .rules-toc,
+html.perf-mode .rule-block,
+html.perf-mode .faq-list,
+html.perf-mode .nav-wrap,
+html.perf-mode .ip-bar,
+html.perf-mode .seg,
+html.perf-mode .btn-outline,
+html.perf-mode .drawer-backdrop{
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+html.perf-mode .card,
+html.perf-mode .dashboard,
+html.perf-mode .table-card,
+html.perf-mode .cta-card,
+html.perf-mode .rules-toc,
+html.perf-mode .rule-block,
+html.perf-mode .faq-list{
+  background:rgba(12,18,38,.82);
+}
+html.light.perf-mode .card,
+html.light.perf-mode .dashboard,
+html.light.perf-mode .table-card,
+html.light.perf-mode .cta-card,
+html.light.perf-mode .rules-toc,
+html.light.perf-mode .rule-block,
+html.light.perf-mode .faq-list{
+  background:rgba(248,251,255,.92);
+}
+@media (max-width:640px){
+  .grid-2{grid-template-columns:1fr}
+  .dash-row{grid-template-columns:110px 1fr 40px}
+}
+@media (max-width:560px){
+  .feature-grid,.grid-4{grid-template-columns:1fr}
+  .hero-actions .btn{width:100%;flex:1}
+  .cta-card{padding:36px 22px}
+  .footer{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  [data-reveal]{opacity:1;transform:none;transition:none}
+  .dashboard .dash-bar{transform:scaleY(1);animation:none !important}
+  .dashboard .dash-fill,.funding-panel .dash-fill{width:var(--w,50%);animation:none !important}
+}
+</style>
+</head>
+<body>
+
+<canvas class="planet-canvas" aria-hidden="true"></canvas>
+<div class="light-veil" aria-hidden="true"></div>
+
+<div class="page" id="top">
+  <!-- Persistent glass navigation -->
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="Primary">
+      <button type="button" class="brand" data-route="home">
+        <span class="brand-mark" aria-hidden="true">▲</span>
+        <span>CyberMc</span>
+      </button>
+
+      <div class="nav-links">
+        <button type="button" class="nav-link" data-route="ranks">Ranks</button>
+        <button type="button" class="nav-link" data-route="points">Points</button>
+        <button type="button" class="nav-link" data-route="rules">Fair rules</button>
+        <button type="button" class="nav-link" data-route="about">About us</button>
+        <button type="button" class="nav-link" data-route="faq">FAQ</button>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-icon" id="perfToggle" aria-label="Toggle performance mode" aria-pressed="false" title="Performance mode: Off">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+        </button>
+
+        <button type="button" class="btn-icon" id="themeToggle" aria-label="Toggle light or dark mode" title="Toggle light/dark mode">
+          <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <button type="button" class="btn btn-ghost" id="openCheckoutBtn">
+          <span>Checkout</span>
+          <span class="cart-count" id="navCartCount" style="display:none">0</span>
+        </button>
+
+        <button type="button" class="btn-icon mobile-toggle" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <button type="button" data-route="home">Home</button>
+      <button type="button" data-route="ranks">Ranks</button>
+      <button type="button" data-route="points">Points</button>
+      <button type="button" data-route="rules">Fair rules</button>
+      <button type="button" data-route="about">About us</button>
+      <button type="button" data-route="faq">FAQ</button>
+    </div>
+  </div>
+
+  <main class="main-content">
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <div class="view active" id="view-home">
+      <header class="hero">
+        <div class="hero-inner">
+          <h1 class="hero-title" data-reveal style="--rd:60ms">Survival and Skyblock,<br>kept <em>fair</em></h1>
+          <p class="hero-sub" data-reveal style="--rd:180ms">CyberMc runs long-term Minecraft 1.21.1 Survival SMP and seasonal Skyblock. Real money buys convenience limits and cosmetics — never combat gear or loot advantages.</p>
+          <div class="hero-actions" data-reveal style="--rd:300ms">
+            <button type="button" class="btn btn-primary" data-route="ranks">
+              <span>Browse ranks</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <button type="button" class="btn btn-outline" data-route="rules">Read fair rules</button>
+          </div>
+
+          <div class="ip-bar" data-reveal style="--rd:380ms">
+            <button type="button" class="ip-btn" data-copy="play.cybermc.net">
+              <span class="ip-lbl">Java</span>
+              <span>play.cybermc.net</span>
+            </button>
+            <span class="ip-sep" aria-hidden="true">|</span>
+            <button type="button" class="ip-btn" data-copy="bedrock.cybermc.net">
+              <span class="ip-lbl">Bedrock :19132</span>
+              <span>bedrock.cybermc.net</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="realm-strip" data-reveal style="--rd:440ms">
+          <div class="realm-strip-label">Supported editions &amp; checkout providers</div>
+          <div class="realm-strip-row">
+            <span>Java 1.20.4–1.21.4</span>
+            <span>Bedrock via Geyser</span>
+            <span>Tebex</span>
+            <span>Google Pay</span>
+            <span>Crypto (BTC · ETH · LTC · USDC)</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="section-head">
+          <span class="eyebrow" data-reveal>Two worlds, one account</span>
+          <h2 data-reveal style="--rd:80ms">Built for players who want their builds to last</h2>
+          <p data-reveal style="--rd:160ms">Java and Bedrock connect through the same proxy, sharing land claim rules, moderation history, and cosmetic Points.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card" data-reveal style="--rd:0ms">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Survival SMP</h3>
+            <p>Long-term survival with land claims, player-run shops, and opt-in PvP. Creeper block damage is off inside claims, and the overworld never resets while End and Nether refresh quarterly.</p>
+            <div class="card-meta">Version 1.21.1 · Land claims · Quarterly End/Nether refresh</div>
+          </article>
+
+          <article class="card" data-reveal style="--rd:100ms">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"/></svg>
+            </div>
+            <h3>Skyblock</h3>
+            <p>Start on a single stone-and-oak island with balanced generator upgrades, cooperative team permissions, and an economy capped against AFK exploits. No paid spawner crates.</p>
+            <div class="card-meta">Six-month seasons · Downloadable world archive at season end</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="showcase-grid">
+          <div class="showcase-copy">
+            <span class="eyebrow" data-reveal>Store transparency</span>
+            <h2 data-reveal style="--rd:90ms">Where every payment goes</h2>
+            <p data-reveal style="--rd:180ms">Optional ranks and cosmetic Points cover bare-metal servers, hourly off-site backups, and plugin maintenance across Frankfurt and Ashburn.</p>
+            <div data-reveal style="--rd:260ms;display:flex;gap:12px;flex-wrap:wrap">
+              <button type="button" class="btn btn-primary" id="homeOpenConfigBtn">
+                <span>Configure payments</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="dashboard" data-reveal style="--rd:160ms">
+            <div class="dash-top">
+              <span class="dash-title">Server resource allocation</span>
+              <span class="dash-tag">Non-P2W</span>
+            </div>
+            <div class="dash-bars" aria-label="Planned monthly infrastructure allocation bars">
+              <div class="dash-bar" style="--h:55%;--bd:0ms"></div>
+              <div class="dash-bar" style="--h:78%;--bd:80ms"></div>
+              <div class="dash-bar" style="--h:42%;--bd:160ms"></div>
+              <div class="dash-bar" style="--h:92%;--bd:240ms"></div>
+              <div class="dash-bar" style="--h:64%;--bd:320ms"></div>
+              <div class="dash-bar" style="--h:48%;--bd:400ms"></div>
+              <div class="dash-bar" style="--h:36%;--bd:480ms"></div>
+            </div>
+            <div class="dash-rows">
+              <div class="dash-row">
+                <span>Dedicated nodes</span>
+                <div class="dash-track"><div class="dash-fill" style="--w:55%"></div></div>
+                <span class="dash-pct">55%</span>
+              </div>
+              <div class="dash-row">
+                <span>Plugin upkeep</span>
+                <div class="dash-track"><div class="dash-fill" style="--w:20%"></div></div>
+                <span class="dash-pct">20%</span>
+              </div>
+              <div class="dash-row">
+                <span>Off-site backups</span>
+                <div class="dash-track"><div class="dash-fill" style="--w:15%"></div></div>
+                <span class="dash-pct">15%</span>
+              </div>
+              <div class="dash-row">
+                <span>Fees &amp; reserve</span>
+                <div class="dash-track"><div class="dash-fill" style="--w:10%"></div></div>
+                <span class="dash-pct">10%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="cta-card">
+          <span class="eyebrow" data-reveal style="--rd:60ms">Payment providers ready</span>
+          <h2 data-reveal style="--rd:140ms">Support the server your way</h2>
+          <p data-reveal style="--rd:220ms">Ranks and cosmetic Points support Tebex, Google Pay express checkout, and direct Crypto transfers on BTC, ETH, LTC, and USDC.</p>
+          <div class="hero-actions" data-reveal style="--rd:300ms">
+            <button type="button" class="btn btn-primary" data-route="ranks">
+              <span>View ranks</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <button type="button" class="btn btn-outline" data-route="points">View Points</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== VIEW 2: RANKS ==================== -->
+    <div class="view" id="view-ranks">
+      <section class="page-section">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px">
+          <div class="page-head" style="margin-bottom:0">
+            <span class="eyebrow" data-reveal>Store · Ranks</span>
+            <h1 data-reveal style="--rd:60ms">Ranks</h1>
+            <p data-reveal style="--rd:120ms">Ranks expand land claims, /sethome slots, and portable crafting access. None of them add combat gear, crate keys, or resource multipliers.</p>
+          </div>
+
+          <div class="seg" role="group" aria-label="Billing cycle" data-reveal style="--rd:160ms">
+            <button type="button" class="active" data-billing="lifetime">Lifetime</button>
+            <button type="button" data-billing="monthly">Monthly</button>
+          </div>
+        </div>
+
+        <div class="grid-4" id="ranksGrid"></div>
+
+        <div class="table-card" style="margin-top:32px" data-reveal>
+          <div class="table-head">
+            <h2>Side-by-side limits</h2>
+            <p>Lifetime upgrades automatically deduct the full value of any rank you already own.</p>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Land claims</th>
+                  <th>/sethome</th>
+                  <th>Auction slots</th>
+                  <th>Monthly Points</th>
+                  <th>Tebex ID</th>
+                </tr>
+              </thead>
+              <tbody id="ranksTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== VIEW 3: POINTS ==================== -->
+    <div class="view" id="view-points">
+      <section class="page-section">
+        <div class="page-head">
+          <span class="eyebrow" data-reveal>Store · Cosmetics</span>
+          <h1 data-reveal style="--rd:60ms">Points</h1>
+          <p data-reveal style="--rd:120ms">Cosmetic-only currency spent in /wardrobe on furniture props, chat tags, trails, and cape patterns. Balances never expire or reset between seasons.</p>
+        </div>
+
+        <div class="grid-4" id="pointsGrid"></div>
+
+        <div class="table-card" style="margin-top:32px" data-reveal>
+          <div class="table-head">
+            <h2>Sample items redeemable with Points</h2>
+            <p>Every prop and particle trail is visual-only and turns off automatically inside PvP arenas.</p>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Category</th>
+                  <th>What it does</th>
+                  <th style="text-align:right">Cost</th>
+                </tr>
+              </thead>
+              <tbody id="cosmeticsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== VIEW 4: FAIR RULES POLICY ==================== -->
+    <div class="view" id="view-rules">
+      <section class="page-section">
+        <div class="page-head">
+          <span class="eyebrow" data-reveal>Server guidelines</span>
+          <h1 data-reveal style="--rd:60ms">Fair rules policy</h1>
+          <p data-reveal style="--rd:120ms">These rules apply equally to free players, ranked supporters, and staff accounts across Survival SMP and Skyblock.</p>
+        </div>
+
+        <div class="rules-layout">
+          <aside class="rules-toc" aria-label="Rule sections" id="rulesToc"></aside>
+          <div id="rulesContent"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== VIEW 5: ABOUT US ==================== -->
+    <div class="view" id="view-about">
+      <section class="page-section">
+        <div class="page-head">
+          <span class="eyebrow" data-reveal>About CyberMc</span>
+          <h1 data-reveal style="--rd:60ms">Built to stay playable for years</h1>
+          <p data-reveal style="--rd:120ms">CyberMc started for builders tired of seasonal wipes erasing months of work, pay-to-win crate spam, and unclear moderation. Our Survival overworld stays permanently open while End and Nether refresh quarterly.</p>
+        </div>
+
+        <div class="feature-grid" style="margin-bottom:32px">
+          <article class="card" data-reveal style="--rd:0ms">
+            <h3>01. Transparent moderation</h3>
+            <p>Every ban, mute, and rollback logs block history and chat context. Staff accounts do not trade creative items into survival markets.</p>
+          </article>
+          <article class="card" data-reveal style="--rd:90ms">
+            <h3>02. Strict EULA boundaries</h3>
+            <p>Optional ranks and cosmetic Points fund hosting. No paid loot keys, no unobtainable armor enchants, and no gameplay boosts sold for cash.</p>
+          </article>
+          <article class="card" data-reveal style="--rd:180ms">
+            <h3>03. World ownership</h3>
+            <p>When a six-month Skyblock season ends, we release a clean downloadable archive of the island files so players keep what they built.</p>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <div class="table-card" data-reveal>
+            <div class="table-head">
+              <h2>Server infrastructure</h2>
+              <p>Dedicated hardware maintained by the operations team.</p>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <tbody id="infraTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="dashboard funding-panel" data-reveal style="--rd:100ms">
+            <div class="dash-top">
+              <span class="dash-title">Planned budget split</span>
+              <span class="dash-tag">Transparent</span>
+            </div>
+            <div class="dash-rows" id="fundingRows"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== VIEW 6: FAQ ==================== -->
+    <div class="view" id="view-faq">
+      <section class="page-section">
+        <div class="page-head">
+          <span class="eyebrow" data-reveal>Help center</span>
+          <h1 data-reveal style="--rd:60ms">FAQ</h1>
+          <p data-reveal style="--rd:120ms">Direct answers on joining from Java or Bedrock, ranks and Points, payment delivery, refunds, and allowed client mods.</p>
+        </div>
+
+        <div class="seg" id="faqFilters" role="group" aria-label="Filter FAQ by topic" style="margin-bottom:24px;flex-wrap:wrap"></div>
+        <div class="faq-list" id="faqList"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <div class="footer-wrap">
+    <footer class="footer">
+      <div class="footer-brand">
+        <button type="button" class="brand" data-route="home">
+          <span class="brand-mark" aria-hidden="true">▲</span>
+          <span>CyberMc</span>
+        </button>
+        <p>Survival SMP and Skyblock on Minecraft 1.21.1. Hosted in Frankfurt and Ashburn, VA.</p>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><button type="button" data-route="home">Home</button></li>
+            <li><button type="button" data-route="ranks">Ranks</button></li>
+            <li><button type="button" data-route="points">Points</button></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Info</h4>
+          <ul>
+            <li><button type="button" data-route="rules">Fair rules policy</button></li>
+            <li><button type="button" data-route="about">About us</button></li>
+            <li><button type="button" data-route="faq">FAQ</button></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Payments</h4>
+          <ul>
+            <li><button type="button" id="footerConfigBtn">Configure providers</button></li>
+            <li><span style="font-size:13.5px;color:var(--muted)">Google Pay · Crypto · Tebex</span></li>
+            <li><span class="mono" style="font-size:12.5px;color:var(--muted)">support@cybermc.net</span></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+    <div class="copyright">© <span id="year">2026</span> CyberMc — Not affiliated with Mojang AB or Microsoft.</div>
+  </div>
+</div>
+
+<!-- Checkout & Payment Configuration Drawer -->
+<div class="drawer-backdrop" id="drawerBackdrop" role="dialog" aria-modal="true" aria-label="Checkout and payment configuration">
+  <div class="drawer">
+    <div class="drawer-head">
+      <h2 id="drawerTitle">Checkout</h2>
+      <button type="button" class="btn-icon" id="drawerClose" aria-label="Close drawer">×</button>
+    </div>
+
+    <div class="drawer-tabs">
+      <div class="seg">
+        <button type="button" class="active" id="tabCheckoutBtn">Checkout (<span id="drawerCartCount">0</span>)</button>
+        <button type="button" id="tabConfigBtn">Settings &amp; Pay</button>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot" id="drawerFoot"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+/* =====================================================================
+ * CyberMc Data & State
+ * ===================================================================== */
+document.getElementById('year').textContent = String(new Date().getFullYear());
+
+const CURRENCY_RATES = {
+  USD: { symbol: '$', rate: 1, label: 'USD' },
+  EUR: { symbol: '€', rate: 0.92, label: 'EUR' },
+  GBP: { symbol: '£', rate: 0.79, label: 'GBP' },
+};
+const CRYPTO_INFO = {
+  USDC: { name: 'USD Coin', network: 'Base or Polygon', usdRate: 1, decimals: 2, conf: '10 confirmations (~30 sec)' },
+  BTC: { name: 'Bitcoin', network: 'Bitcoin Mainnet', usdRate: 96400, decimals: 6, conf: '2 confirmations (~20 min)' },
+  ETH: { name: 'Ethereum', network: 'ERC-20 Mainnet', usdRate: 3420, decimals: 5, conf: '12 confirmations (~3 min)' },
+  LTC: { name: 'Litecoin', network: 'Litecoin Mainnet', usdRate: 108, decimals: 4, conf: '3 confirmations (~8 min)' },
+};
+const DEFAULT_PAYMENT_CONFIG = {
+  tebexStoreUrl: 'https://store.cybermc.net',
+  tebexPublicToken: 'tbx-cybermc-live-01',
+  tebexCurrency: 'USD',
+  googlePayMerchantId: 'BCR2DN4T7X9CYBER',
+  googlePayMerchantName: 'CyberMc Network',
+  googlePayEnvironment: 'TEST',
+  cryptoWallets: {
+    USDC: '0x71C9482A6B53e8F1029C0f3D47E6aC92B0c4F812',
+    BTC: 'bc1qcybermc8x0n2k9f6t4v7w3p5r2m8s9y4e0d1a',
+    ETH: '0x71C9482A6B53e8F1029C0f3D47E6aC92B0c4F812',
+    LTC: 'ltc1q9x4cybermc2p7d8v5k3w6r0n2m4s8t7e1u',
+  },
+};
+
+const RANKS = [
+  { id:'scout', name:'Scout', lifetime:12, monthly:3, pkg:'pkg_rank_scout', key:'scout', claims:4000, homes:4, ah:6, pts:0,
+    summary:'Extra home slots, land claims, and basic crafting shortcuts.',
+    perks:['4 /sethome slots across Survival','4,000 bonus land claim blocks','6 active auction listings','/workbench anywhere'] },
+  { id:'builder', name:'Builder', lifetime:28, monthly:6, pkg:'pkg_rank_builder', key:'builder', claims:10000, homes:8, ah:12, pts:0,
+    summary:'Made for players running towns, storage halls, or multi-chunk builds.',
+    perks:['8 /sethome slots across realms','10,000 bonus land claim blocks','12 active auction listings','/enderchest, /anvil, and /back'] },
+  { id:'architect', name:'Architect', lifetime:54, monthly:11, pkg:'pkg_rank_architect', key:'architect', claims:24000, homes:16, ah:20, pts:150,
+    summary:'For shopkeepers, community builders, and long-term survival organizers.',
+    perks:['16 /sethome slots across realms','24,000 bonus land claim blocks','Priority queue during resets','150 monthly cosmetic Points'] },
+  { id:'patron', name:'Patron', lifetime:95, monthly:18, pkg:'pkg_rank_patron', key:'patron', claims:45000, homes:25, ah:30, pts:350,
+    summary:'Highest support tier funding hardware directly with zero combat advantage.',
+    perks:['25 /sethome slots across realms','45,000 bonus land claim blocks','All portable workstations','350 monthly cosmetic Points'] },
+];
+
+const POINT_PACKAGES = [
+  { id:'pts-250', name:'250 Points', pts:250, bonus:0, price:5, pkg:'pkg_pts_250', desc:'Entry bundle for a chat tag or single cosmetic prop pack.' },
+  { id:'pts-650', name:'650 Points', pts:600, bonus:50, price:11, pkg:'pkg_pts_650', desc:'Includes 50 extra Points for a furniture kit plus an emote or trail.' },
+  { id:'pts-1400', name:'1,400 Points', pts:1250, bonus:150, price:22, pkg:'pkg_pts_1400', desc:'Includes 150 extra Points for players outfitting a town district.' },
+  { id:'pts-3000', name:'3,000 Points', pts:2600, bonus:400, price:42, pkg:'pkg_pts_3000', desc:'Includes 400 extra Points. Balances persist across every season.' },
+];
+
+const COSMETICS = [
+  { name:'Timber & Slate Furniture Set', cat:'Build props', cost:400, desc:'18 non-solid display entities including drafting tables and hanging lanterns.' },
+  { name:'Surveyor Chat Tag', cat:'Chat tag', cost:150, desc:'Clean bracketed tag displayed next to your username in chat.' },
+  { name:'Copper Leaf Trail', cat:'Particle', cost:280, desc:'Sparse falling leaf particles while sprinting (disabled inside PvP zones).' },
+  { name:'Cartographer Cape Pattern', cat:'Banner & cape', cost:550, desc:'Custom elytra and shield banner texture without changing hitbox or speed.' },
+  { name:'Harbor Market Stall Kit', cat:'Build props', cost:450, desc:'Cloth awnings, crates, and sign frames sized for spawn market districts.' },
+];
+
+const RULES = [
+  { id:'gameplay', num:'01', title:'Gameplay and world integrity', intro:'Keep long-term builds safe and progression balanced for everyone.',
+    clauses:[
+      ['No griefing or theft','Breaking blocks, draining containers, flooding terrain, or trapping players inside claims or bases is prohibited. Confirmed damage is rolled back with CoreProtect.'],
+      ['No exploit or dupe abuse','Report item, block, XP, or economy duplication glitches immediately via support@cybermc.net.'],
+      ['Respect server performance','Intentional lag machines and continuously running unloaded hopper clocks are removed after one warning.'],
+    ]},
+  { id:'economy', num:'02', title:'Economy and EULA fairness', intro:'Real money never buys stronger weapons, higher damage, or survival loot.',
+    clauses:[
+      ['No real-money trading (RMT)','Selling in-game currency, claims, or islands for cash or crypto outside the official store is prohibited.'],
+      ['Honor agreed trades','Scamming in direct trades, shop chests, or auction listings triggers forced reversal and a temporary trade lock.'],
+    ]},
+  { id:'chat', num:'03', title:'Chat and conduct', intro:'Keep public chat readable and welcoming for players of all ages.',
+    clauses:[
+      ['Zero harassment or doxxing','Slurs, threats, targeted bullying, or sharing private info results in an immediate permanent ban.'],
+      ['No spam or server ads','Avoid message flooding and advertising unrelated Minecraft servers in chat or direct messages.'],
+    ]},
+  { id:'mods', num:'04', title:'Allowed modifications', intro:'Mods that expose hidden data or automate inputs are prohibited.',
+    clauses:[
+      ['Allowed mods','Sodium, Lithium, Iris, OptiFine, JourneyMap/Xaero (radar & cave mode off), Litematica (printer off), and Simple Voice Chat.'],
+      ['Banned clients','X-ray packs, Baritone/auto-mining, fly/speed/reach hacks, kill aura, autoclickers, and free-cam scouting.'],
+    ]},
+  { id:'penalties', num:'05', title:'Punishment ladder', intro:'Moderators document evidence before issuing bans.',
+    clauses:[
+      ['Consistent escalation','Minor violations begin with a warning before escalating to temporary mutes or bans. Severe cheating bypasses early steps.'],
+    ],
+    table:[
+      ['Chat spam','Warning','2 hour mute','24 hour mute'],
+      ['Unintentional grief','Rollback + warning','3 day ban','14 day ban'],
+      ['X-ray / illegal mod','14 day ban + wipe','Permanent ban','—'],
+      ['Scamming / RMT','7 day ban + reversal','Permanent ban','—'],
+      ['Hate speech / doxxing','Permanent ban','—','—'],
+    ]},
+  { id:'appeals', num:'06', title:'Appeals and refunds', intro:'A different staff member than the issuing moderator reviews every appeal.',
+    clauses:[
+      ['Ban appeals','Email appeals@cybermc.net with your username, date, and context. Reviews take up to 48 hours.'],
+      ['Delivery & billing help','Contact support@cybermc.net if a purchase does not arrive within 15 minutes or if you mistyped your username.'],
+    ]},
+];
+
+const INFRA = [
+  ['Primary nodes','Ryzen 9 7950X · 128 GB DDR5 ECC · NVMe RAID 1'],
+  ['Software stack','Velocity proxy · Paper 1.21.1 · GeyserMC'],
+  ['Regions','Frankfurt (EU) and Ashburn, VA (NA-East)'],
+  ['Backups','Hourly local snapshots · daily off-site archive'],
+  ['World preservation','Downloadable archive after every Skyblock season'],
+];
+const FUNDING = [
+  ['Dedicated servers', '55%'],
+  ['Plugin maintenance', '20%'],
+  ['Off-site backups', '15%'],
+  ['Fees & reserve', '10%'],
+];
+
+const FAQ_DATA = [
+  { cat:'Joining', q:'How do I join CyberMc on Java Edition?', a:'Use Minecraft Java 1.20.4 through 1.21.4 (1.21.1 recommended), open Multiplayer, and connect to play.cybermc.net.' },
+  { cat:'Joining', q:'Can Bedrock players join?', a:'Yes. Enter bedrock.cybermc.net with port 19132. Bedrock players share the exact same Survival SMP and Skyblock worlds.' },
+  { cat:'Ranks & Points', q:'Do ranks give combat or loot advantages?', a:'No. Ranks expand convenience limits like /sethome slots, land claims, auction listings, and portable crafting stations.' },
+  { cat:'Ranks & Points', q:'Do cosmetic Points expire between seasons?', a:'No. Point balances and unlocked cosmetics remain attached to your account across every Skyblock season reset.' },
+  { cat:'Payments', q:'Which payment providers are supported?', a:'Checkout supports Tebex (cards, PayPal, local banks), Google Pay express checkout, and direct Crypto transfers (BTC, ETH, LTC, USDC).' },
+  { cat:'Payments', q:'How do I configure provider keys or wallet addresses?', a:'Click Checkout → Configure providers. Enter your Tebex Store URL and token, Google Pay Merchant ID, and receiving crypto wallets. Changes persist locally.' },
+  { cat:'Rules', q:'Are minimaps and Litematica allowed?', a:'Yes, with entity radar, cave mode, and Easy Place/printer disabled.' },
+  { cat:'Rules', q:'How do I appeal a mute or ban?', a:'Email appeals@cybermc.net with your username and approximate date. A separate moderator reviews every request within 48 hours.' },
+];
+
+/* Persistent state */
+function loadConfig() {
+  try {
+    const raw = localStorage.getItem('cybermc-payment-config');
+    if (raw) {
+      const p = JSON.parse(raw);
+      return { ...DEFAULT_PAYMENT_CONFIG, ...p, cryptoWallets: { ...DEFAULT_PAYMENT_CONFIG.cryptoWallets, ...(p.cryptoWallets || {}) } };
+    }
+  } catch {}
+  return structuredClone(DEFAULT_PAYMENT_CONFIG);
+}
+let paymentConfig = loadConfig();
+let draftConfig = structuredClone(paymentConfig);
+let billingCycle = 'lifetime';
+let faqCategory = 'All';
+let openFaqIdx = 0;
+let cart = [];
+let drawerOpen = false;
+let drawerTab = 'checkout';
+let payMethod = 'tebex';
+let cryptoNet = 'USDC';
+let receipt = null;
+let checkoutPlayer = '';
+let checkoutEdition = 'java';
+let checkoutEmail = '';
+let checkoutTx = '';
+let checkoutErr = '';
+
+const toastEl = document.getElementById('toast');
+let toastTimer = 0;
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+}
+
+function fmtPrice(usd) {
+  const m = CURRENCY_RATES[paymentConfig.tebexCurrency];
+  return `${m.symbol}${(usd * m.rate).toFixed(2)}`;
+}
+
+/* =====================================================================
+ * Theme toggle (dark Ascend default <-> crisp light mode)
+ * ===================================================================== */
+const sunIcon = document.getElementById('iconSun');
+const moonIcon = document.getElementById('iconMoon');
+function syncThemeIcons() {
+  const isLight = document.documentElement.classList.contains('light');
+  sunIcon.style.display = isLight ? 'block' : 'none';
+  moonIcon.style.display = isLight ? 'none' : 'block';
+}
+syncThemeIcons();
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const isLight = document.documentElement.classList.toggle('light');
+  try { localStorage.setItem('cybermc-theme', isLight ? 'light' : 'dark'); } catch {}
+  syncThemeIcons();
+});
+
+/* =====================================================================
+ * Performance mode toggle (standard full quality <-> low-device optimized)
+ * ===================================================================== */
+let perfMode = document.documentElement.classList.contains('perf-mode');
+let onPerfModeChange = null;
+const perfToggleBtn = document.getElementById('perfToggle');
+
+function syncPerfUi() {
+  document.documentElement.classList.toggle('perf-mode', perfMode);
+  if (perfToggleBtn) {
+    perfToggleBtn.classList.toggle('perf-active', perfMode);
+    perfToggleBtn.setAttribute('aria-pressed', String(perfMode));
+    perfToggleBtn.title = perfMode ? 'Performance mode: On' : 'Performance mode: Off';
+  }
+  const drawerSwitch = document.getElementById('cfgPerfSwitch');
+  if (drawerSwitch) drawerSwitch.setAttribute('aria-checked', String(perfMode));
+  const drawerLbl = document.getElementById('cfgPerfState');
+  if (drawerLbl) drawerLbl.textContent = perfMode ? 'Enabled — optimized for lower-end devices' : 'Off — full visual quality';
+}
+
+function setPerfMode(next, notify = true) {
+  perfMode = Boolean(next);
+  try { localStorage.setItem('cybermc-perf-mode', perfMode ? '1' : '0'); } catch {}
+  syncPerfUi();
+  if (typeof onPerfModeChange === 'function') onPerfModeChange(perfMode);
+  if (notify) showToast(perfMode ? 'Performance mode enabled' : 'Standard quality restored');
+}
+
+syncPerfUi();
+if (perfToggleBtn) {
+  perfToggleBtn.addEventListener('click', () => setPerfMode(!perfMode));
+}
+
+/* Copy IP handlers */
+document.querySelectorAll('[data-copy]').forEach((btn) => {
+  btn.addEventListener('click', async () => {
+    const val = btn.getAttribute('data-copy');
+    try { await navigator.clipboard.writeText(val); } catch {}
+    showToast(`Copied ${val}`);
+  });
+});
+
+/* =====================================================================
+ * Renderers for dynamic pages
+ * ===================================================================== */
+function renderRanks() {
+  const grid = document.getElementById('ranksGrid');
+  grid.innerHTML = RANKS.map((r, i) => {
+    const p = billingCycle === 'lifetime' ? r.lifetime : r.monthly;
+    return `
+      <article class="card" data-reveal style="--rd:${i * 80}ms">
+        <h3>${r.name}</h3>
+        <div class="price-row">
+          <span class="price-val">${fmtPrice(p)}</span>
+          <span class="price-sub">${billingCycle === 'lifetime' ? 'one-time' : 'per month'}</span>
+        </div>
+        <p>${r.summary}</p>
+        <ul class="perk-list">${r.perks.map((k) => `<li>${k}</li>`).join('')}</ul>
+        <button type="button" class="btn btn-primary" style="margin-top:auto;width:100%" data-add-rank="${r.id}">Add to checkout</button>
+      </article>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('[data-add-rank]').forEach((btn) => {
+    btn.addEventListener('click', () => addRank(btn.getAttribute('data-add-rank')));
+  });
+
+  document.getElementById('ranksTableBody').innerHTML = `
+    <tr><td>Default (free)</td><td class="mono">1,500</td><td class="mono">2</td><td class="mono">3</td><td class="mono">0</td><td class="mono">—</td></tr>
+    ${RANKS.map((r) => `<tr><td><strong>${r.name}</strong></td><td class="mono">${r.claims.toLocaleString()}</td><td class="mono">${r.homes}</td><td class="mono">${r.ah}</td><td class="mono">${r.pts}</td><td class="mono" style="font-size:12px;color:var(--muted)">${r.pkg}</td></tr>`).join('')}
+  `;
+  triggerRevealsInActive();
+}
+
+function renderPoints() {
+  const grid = document.getElementById('pointsGrid');
+  grid.innerHTML = POINT_PACKAGES.map((p, i) => `
+    <article class="card" data-reveal style="--rd:${i * 80}ms">
+      <h3>${p.name}</h3>
+      <div class="price-row">
+        <span class="price-val">${fmtPrice(p.price)}</span>
+        <span class="price-sub">${p.bonus > 0 ? `+${p.bonus} bonus` : 'base rate'}</span>
+      </div>
+      <p style="margin-bottom:20px">${p.desc}</p>
+      <button type="button" class="btn btn-primary" style="margin-top:auto;width:100%" data-add-pts="${p.id}">Add to checkout</button>
+    </article>
+  `).join('');
+
+  grid.querySelectorAll('[data-add-pts]').forEach((btn) => {
+    btn.addEventListener('click', () => addPoints(btn.getAttribute('data-add-pts')));
+  });
+
+  document.getElementById('cosmeticsTableBody').innerHTML = COSMETICS.map((c) => `
+    <tr><td><strong>${c.name}</strong></td><td style="color:var(--muted)">${c.cat}</td><td style="color:var(--muted)">${c.desc}</td><td class="mono" style="text-align:right;white-space:nowrap">${c.cost} pts</td></tr>
+  `).join('');
+  triggerRevealsInActive();
+}
+
+function renderRules() {
+  document.getElementById('rulesToc').innerHTML = `<p>On this page</p>` +
+    RULES.map((s) => `<button type="button" data-jump="${s.id}">${s.num}. ${s.title}</button>`).join('');
+
+  document.getElementById('rulesContent').innerHTML = RULES.map((s) => `
+    <section class="rule-block" id="rule-${s.id}" data-reveal>
+      <h2><span>${s.num}.</span>${s.title}</h2>
+      <p class="rule-intro">${s.intro}</p>
+      ${s.clauses.map(([h, d]) => `<div class="clause"><h3>${h}</h3><p>${d}</p></div>`).join('')}
+      ${s.table ? `
+        <div class="table-scroll" style="margin-top:16px">
+          <table>
+            <thead><tr><th>Offense</th><th>1st</th><th>2nd</th><th>3rd</th></tr></thead>
+            <tbody>${s.table.map((r) => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody>
+          </table>
+        </div>` : ''}
+    </section>
+  `).join('');
+
+  document.querySelectorAll('[data-jump]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById('rule-' + btn.getAttribute('data-jump'));
+      if (target) {
+        if (lenis) lenis.scrollTo(target, { offset: -90 });
+        else target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+}
+
+function renderAbout() {
+  document.getElementById('infraTableBody').innerHTML = INFRA.map(([k, v]) => `<tr><td style="font-weight:600;width:40%">${k}</td><td style="color:var(--muted)">${v}</td></tr>`).join('');
+  document.getElementById('fundingRows').innerHTML = FUNDING.map(([lbl, pct]) => `
+    <div class="dash-row">
+      <span>${lbl}</span>
+      <div class="dash-track"><div class="dash-fill" style="--w:${pct}"></div></div>
+      <span class="dash-pct">${pct}</span>
+    </div>
+  `).join('');
+}
+
+function renderFaq() {
+  const cats = ['All', 'Joining', 'Ranks & Points', 'Payments', 'Rules'];
+  document.getElementById('faqFilters').innerHTML = cats.map((c) => `
+    <button type="button" class="${faqCategory === c ? 'active' : ''}" data-faq-cat="${c}">${c}</button>
+  `).join('');
+
+  document.querySelectorAll('[data-faq-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      faqCategory = btn.getAttribute('data-faq-cat');
+      openFaqIdx = 0;
+      renderFaq();
+    });
+  });
+
+  const filtered = faqCategory === 'All' ? FAQ_DATA : FAQ_DATA.filter((f) => f.cat === faqCategory);
+  document.getElementById('faqList').innerHTML = filtered.map((f, i) => `
+    <div class="faq-item ${openFaqIdx === i ? 'open' : ''}">
+      <button type="button" class="faq-btn" data-faq-idx="${i}" aria-expanded="${openFaqIdx === i}">
+        <div><span class="faq-cat">${f.cat}</span><span class="faq-q">${f.q}</span></div>
+        <svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="faq-ans">${f.a}</div>
+    </div>
+  `).join('');
+
+  document.querySelectorAll('[data-faq-idx]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const i = Number(btn.getAttribute('data-faq-idx'));
+      openFaqIdx = openFaqIdx === i ? -1 : i;
+      renderFaq();
+    });
+  });
+}
+
+document.querySelectorAll('[data-billing]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    billingCycle = btn.getAttribute('data-billing');
+    document.querySelectorAll('[data-billing]').forEach((b) => b.classList.toggle('active', b === btn));
+    renderRanks();
+  });
+});
+
+/* Scroll reveal setup (initialized before initial render calls) */
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealObserver = (!prefersReducedMotion && 'IntersectionObserver' in window)
+  ? new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' })
+  : null;
+
+function triggerRevealsInActive() {
+  const activeView = document.querySelector('.view.active');
+  if (!activeView) return;
+  activeView.querySelectorAll('[data-reveal]').forEach((el) => {
+    if (!revealObserver) el.classList.add('in');
+    else {
+      el.classList.remove('in');
+      revealObserver.observe(el);
+    }
+  });
+}
+
+/* Initial content populate */
+renderRanks();
+renderPoints();
+renderRules();
+renderAbout();
+renderFaq();
+
+/* =====================================================================
+ * Cart & Checkout Drawer (Tebex, Google Pay, Crypto)
+ * ===================================================================== */
+function updateCartBadge() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  const badge = document.getElementById('navCartCount');
+  badge.textContent = String(count);
+  badge.style.display = count > 0 ? 'inline' : 'none';
+  document.getElementById('drawerCartCount').textContent = String(count);
+}
+
+function addRank(id) {
+  const r = RANKS.find((x) => x.id === id);
+  if (!r) return;
+  const key = `rank-${id}-${billingCycle}`;
+  const price = billingCycle === 'lifetime' ? r.lifetime : r.monthly;
+  const cmd = billingCycle === 'lifetime' ? `lp user {player} parent set ${r.key}` : `lp user {player} parent addtemp ${r.key} 30d`;
+  const existing = cart.find((i) => i.key === key);
+  if (existing) existing.qty += 1;
+  else cart.push({ key, name: `${r.name} Rank (${billingCycle})`, price, qty: 1, pkg: r.pkg, cmd });
+  updateCartBadge();
+  openDrawer('checkout');
+}
+
+function addPoints(id) {
+  const p = POINT_PACKAGES.find((x) => x.id === id);
+  if (!p) return;
+  const key = `pts-${id}`;
+  const cmd = `points give {player} ${p.pts + p.bonus}`;
+  const existing = cart.find((i) => i.key === key);
+  if (existing) existing.qty += 1;
+  else cart.push({ key, name: p.name, price: p.price, qty: 1, pkg: p.pkg, cmd });
+  updateCartBadge();
+  openDrawer('checkout');
+}
+
+function openDrawer(tab = 'checkout') {
+  drawerTab = tab;
+  drawerOpen = true;
+  if (tab === 'config') draftConfig = structuredClone(paymentConfig);
+  receipt = null;
+  checkoutErr = '';
+  document.getElementById('drawerBackdrop').classList.add('open');
+  renderDrawer();
+}
+function closeDrawer() {
+  drawerOpen = false;
+  document.getElementById('drawerBackdrop').classList.remove('open');
+}
+
+document.getElementById('openCheckoutBtn').addEventListener('click', () => openDrawer('checkout'));
+document.getElementById('homeOpenConfigBtn').addEventListener('click', () => openDrawer('config'));
+document.getElementById('footerConfigBtn').addEventListener('click', () => openDrawer('config'));
+document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+document.getElementById('drawerBackdrop').addEventListener('click', (e) => { if (e.target.id === 'drawerBackdrop') closeDrawer(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawerOpen) closeDrawer(); });
+document.getElementById('tabCheckoutBtn').addEventListener('click', () => { drawerTab = 'checkout'; receipt = null; renderDrawer(); });
+document.getElementById('tabConfigBtn').addEventListener('click', () => { drawerTab = 'config'; draftConfig = structuredClone(paymentConfig); renderDrawer(); });
+
+function renderDrawer() {
+  document.getElementById('drawerTitle').textContent = drawerTab === 'checkout' ? 'Checkout' : 'Settings & payment config';
+  document.getElementById('tabCheckoutBtn').classList.toggle('active', drawerTab === 'checkout');
+  document.getElementById('tabConfigBtn').classList.toggle('active', drawerTab === 'config');
+  updateCartBadge();
+
+  const body = document.getElementById('drawerBody');
+  const foot = document.getElementById('drawerFoot');
+
+  if (drawerTab === 'config') {
+    body.innerHTML = `
+      <div class="sub-card">
+        <div class="perf-row">
+          <div>
+            <strong>Performance mode</strong>
+            <div id="cfgPerfState" style="font-size:12.5px;color:var(--muted);margin-top:2px">${perfMode ? 'Enabled — optimized for lower-end devices' : 'Off — full visual quality'}</div>
+          </div>
+          <button type="button" role="switch" id="cfgPerfSwitch" class="perf-switch" aria-label="Toggle performance mode" aria-checked="${perfMode}"></button>
+        </div>
+        <p style="font-size:12px;color:var(--muted);line-height:1.5">Disables glass blur, lowers 3D resolution and particles, reduces clouds and shader work, and caps the frame rate at 30 FPS.</p>
+      </div>
+      <p style="font-size:13px;color:var(--muted);line-height:1.55">Edit provider credentials and receiving wallets for Tebex, Google Pay, and Crypto. Saved locally in your browser.</p>
+      <div class="sub-card">
+        <strong>Tebex</strong>
+        <div class="field"><label>Store URL</label><input class="mono" id="cfgTebexUrl" value="${draftConfig.tebexStoreUrl}" /></div>
+        <div style="display:grid;grid-template-columns:1fr 110px;gap:10px">
+          <div class="field"><label>Public token</label><input class="mono" id="cfgTebexTok" value="${draftConfig.tebexPublicToken}" /></div>
+          <div class="field"><label>Currency</label>
+            <select id="cfgCurrency">
+              ${['USD','EUR','GBP'].map((c) => `<option value="${c}" ${draftConfig.tebexCurrency === c ? 'selected' : ''}>${c}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-card">
+        <strong>Google Pay</strong>
+        <div class="field"><label>Merchant ID</label><input class="mono" id="cfgGpayId" value="${draftConfig.googlePayMerchantId}" /></div>
+        <div style="display:grid;grid-template-columns:1fr 130px;gap:10px">
+          <div class="field"><label>Merchant name</label><input id="cfgGpayName" value="${draftConfig.googlePayMerchantName}" /></div>
+          <div class="field"><label>Environment</label>
+            <select id="cfgGpayEnv">
+              <option value="TEST" ${draftConfig.googlePayEnvironment === 'TEST' ? 'selected' : ''}>TEST</option>
+              <option value="PRODUCTION" ${draftConfig.googlePayEnvironment === 'PRODUCTION' ? 'selected' : ''}>PRODUCTION</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-card">
+        <strong>Crypto receiving wallets</strong>
+        ${['USDC','BTC','ETH','LTC'].map((n) => `
+          <div class="field"><label>${n} (${CRYPTO_INFO[n].network})</label><input class="mono" data-cfg-wallet="${n}" value="${draftConfig.cryptoWallets[n]}" /></div>
+        `).join('')}
+      </div>
+    `;
+    foot.innerHTML = `
+      <div style="display:flex;gap:10px">
+        <button type="button" class="btn btn-primary" style="flex:1" id="saveCfgBtn">Save configuration</button>
+        <button type="button" class="btn btn-outline" id="resetCfgBtn">Reset</button>
+      </div>
+    `;
+    document.getElementById('cfgPerfSwitch')?.addEventListener('click', () => setPerfMode(!perfMode));
+    document.getElementById('saveCfgBtn').addEventListener('click', () => {
+      paymentConfig = {
+        tebexStoreUrl: document.getElementById('cfgTebexUrl').value.trim(),
+        tebexPublicToken: document.getElementById('cfgTebexTok').value.trim(),
+        tebexCurrency: document.getElementById('cfgCurrency').value,
+        googlePayMerchantId: document.getElementById('cfgGpayId').value.trim(),
+        googlePayMerchantName: document.getElementById('cfgGpayName').value.trim(),
+        googlePayEnvironment: document.getElementById('cfgGpayEnv').value,
+        cryptoWallets: Object.fromEntries([...document.querySelectorAll('[data-cfg-wallet]')].map((i) => [i.getAttribute('data-cfg-wallet'), i.value.trim()])),
+      };
+      try { localStorage.setItem('cybermc-payment-config', JSON.stringify(paymentConfig)); } catch {}
+      renderRanks();
+      renderPoints();
+      showToast('Payment configuration saved');
+    });
+    document.getElementById('resetCfgBtn').addEventListener('click', () => {
+      paymentConfig = structuredClone(DEFAULT_PAYMENT_CONFIG);
+      draftConfig = structuredClone(DEFAULT_PAYMENT_CONFIG);
+      try { localStorage.setItem('cybermc-payment-config', JSON.stringify(paymentConfig)); } catch {}
+      renderRanks();
+      renderPoints();
+      renderDrawer();
+      showToast('Defaults restored');
+    });
+    return;
+  }
+
+  if (receipt) {
+    body.innerHTML = `
+      <div class="sub-card">
+        <span class="ok-text">Checkout preview recorded</span>
+        <div class="kv"><strong class="mono" style="font-size:18px">${receipt.orderId}</strong><button type="button" class="btn btn-ghost" id="copyOrderBtn">Copy ID</button></div>
+        <p style="font-size:12.5px;color:var(--muted);line-height:1.5">No live payment was charged. Connect your Tebex, Google Pay, or blockchain webhook to settle orders in production.</p>
+      </div>
+      <div class="sub-card">
+        <div class="kv"><span>Account</span><span class="mono">${receipt.player}</span></div>
+        <div class="kv"><span>Provider</span><span>${receipt.provider}</span></div>
+        <div class="kv"><span>Total</span><span class="mono">${receipt.total}</span></div>
+        ${receipt.tx ? `<div class="kv"><span>Tx hash</span><span class="mono" style="max-width:190px;overflow:hidden;text-overflow:ellipsis">${receipt.tx}</span></div>` : ''}
+      </div>
+      <div class="field">
+        <label>In-game commands queued on settlement</label>
+        <div class="code-box">${receipt.commands.join('<br>')}</div>
+      </div>
+    `;
+    foot.innerHTML = `<button type="button" class="btn btn-primary" style="width:100%" id="doneOrderBtn">Done</button>`;
+    document.getElementById('copyOrderBtn').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(receipt.orderId); } catch {}
+      showToast(`Copied ${receipt.orderId}`);
+    });
+    document.getElementById('doneOrderBtn').addEventListener('click', closeDrawer);
+    return;
+  }
+
+  const totalUsd = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const cMeta = CRYPTO_INFO[cryptoNet];
+  const cryptoAmt = (totalUsd / cMeta.usdRate).toFixed(cMeta.decimals);
+  const wallet = paymentConfig.cryptoWallets[cryptoNet];
+
+  body.innerHTML = `
+    ${cart.length === 0 ? `
+      <div class="sub-card">
+        <strong>Your bag is empty</strong>
+        <p style="color:var(--muted);font-size:13px">Add a rank or cosmetic Points bundle to test checkout.</p>
+        <div style="display:flex;gap:8px;margin-top:4px">
+          <button type="button" class="btn btn-primary" style="padding:8px 14px;font-size:13px" id="emptyRanks">Browse ranks</button>
+          <button type="button" class="btn btn-outline" style="padding:8px 14px;font-size:13px" id="emptyPts">Browse Points</button>
+        </div>
+      </div>
+    ` : `
+      <div>
+        ${cart.map((it) => `
+          <div class="cart-row">
+            <div style="min-width:0">
+              <div style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${it.name}</div>
+              <div class="mono" style="font-size:12.5px;color:var(--muted)">${fmtPrice(it.price)}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+              <button type="button" class="qty-btn" data-qty="-1" data-key="${it.key}">−</button>
+              <span class="mono" style="width:20px;text-align:center;font-size:13px">${it.qty}</span>
+              <button type="button" class="qty-btn" data-qty="1" data-key="${it.key}">+</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `}
+
+    <div style="display:grid;grid-template-columns:1fr 110px;gap:10px">
+      <div class="field"><label>Minecraft username</label><input id="ckPlayer" placeholder="e.g. Alex" value="${checkoutPlayer}" /></div>
+      <div class="field"><label>Edition</label>
+        <select id="ckEdition">
+          <option value="java" ${checkoutEdition === 'java' ? 'selected' : ''}>Java</option>
+          <option value="bedrock" ${checkoutEdition === 'bedrock' ? 'selected' : ''}>Bedrock</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>Receipt email ${payMethod === 'crypto' ? '(optional)' : '(required)'}</label><input type="email" id="ckEmail" placeholder="you@example.com" value="${checkoutEmail}" /></div>
+
+    <div class="field">
+      <label>Payment method</label>
+      <div class="seg" style="width:100%;display:grid;grid-template-columns:1fr 1fr 1fr">
+        ${[['tebex','Tebex'],['googlepay','Google Pay'],['crypto','Crypto']].map(([k, lbl]) => `
+          <button type="button" class="${payMethod === k ? 'active' : ''}" data-pay="${k}">${lbl}</button>
+        `).join('')}
+      </div>
+    </div>
+
+    ${payMethod === 'tebex' ? `
+      <div class="sub-card">
+        <div class="kv"><span>Store URL</span><span class="mono" style="font-size:12px">${paymentConfig.tebexStoreUrl}</span></div>
+        <div class="kv"><span>Public token</span><span class="mono" style="font-size:12px">${paymentConfig.tebexPublicToken}</span></div>
+        <p style="color:var(--muted);font-size:12.5px">Accepts cards, PayPal, and regional bank transfers with webhook command dispatch.</p>
+      </div>
+    ` : payMethod === 'googlepay' ? `
+      <div class="sub-card">
+        <div class="kv"><span>Merchant</span><span>${paymentConfig.googlePayMerchantName}</span></div>
+        <div class="kv"><span>Merchant ID</span><span class="mono" style="font-size:12px">${paymentConfig.googlePayMerchantId}</span></div>
+        <div class="kv"><span>Environment</span><span class="mono" style="font-size:12px">${paymentConfig.googlePayEnvironment}</span></div>
+      </div>
+    ` : `
+      <div class="sub-card">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">
+          ${['USDC','BTC','ETH','LTC'].map((n) => `
+            <button type="button" class="btn-ghost" style="border-radius:8px;padding:6px;font-family:var(--mono);font-size:12px;${cryptoNet === n ? 'border-color:var(--accent);color:var(--accent)' : ''}" data-net="${n}">${n}</button>
+          `).join('')}
+        </div>
+        <div class="kv"><span>Estimate</span><span class="mono">${totalUsd > 0 ? cryptoAmt : '0'} ${cryptoNet}</span></div>
+        <div class="kv" style="align-items:center"><div class="code-box" style="flex:1">${wallet}</div><button type="button" class="btn-ghost" style="padding:7px 11px;font-size:12px" id="copyWalletBtn">Copy</button></div>
+        <div class="field"><label>Transaction hash (optional)</label><input class="mono" id="ckTx" placeholder="0x... or txid" value="${checkoutTx}" /></div>
+        <p style="font-size:12px;color:var(--muted)">${cMeta.conf}</p>
+      </div>
+    `}
+    ${checkoutErr ? `<div class="err-text">${checkoutErr}</div>` : ''}
+  `;
+
+  foot.innerHTML = `
+    <div class="kv"><span>Total</span><strong class="mono" style="font-size:18px">${fmtPrice(totalUsd)} ${paymentConfig.tebexCurrency}</strong></div>
+    <button type="button" class="btn btn-primary" style="width:100%" id="submitOrderBtn">
+      ${payMethod === 'tebex' ? 'Continue with Tebex' : payMethod === 'googlepay' ? 'Pay with Google Pay' : `Confirm ${cryptoNet} transfer`}
+    </button>
+  `;
+
+  const syncInputs = () => {
+    const p = document.getElementById('ckPlayer'); if (p) checkoutPlayer = p.value;
+    const ed = document.getElementById('ckEdition'); if (ed) checkoutEdition = ed.value;
+    const em = document.getElementById('ckEmail'); if (em) checkoutEmail = em.value;
+    const tx = document.getElementById('ckTx'); if (tx) checkoutTx = tx.value;
+  };
+
+  body.querySelector('#emptyRanks')?.addEventListener('click', () => { closeDrawer(); navigate('ranks'); });
+  body.querySelector('#emptyPts')?.addEventListener('click', () => { closeDrawer(); navigate('points'); });
+  body.querySelectorAll('[data-qty]').forEach((b) => b.addEventListener('click', () => {
+    syncInputs();
+    const key = b.getAttribute('data-key');
+    const d = Number(b.getAttribute('data-qty'));
+    cart = cart.map((i) => i.key === key ? { ...i, qty: i.qty + d } : i).filter((i) => i.qty > 0);
+    renderDrawer();
+  }));
+  body.querySelectorAll('[data-pay]').forEach((b) => b.addEventListener('click', () => {
+    syncInputs();
+    payMethod = b.getAttribute('data-pay');
+    checkoutErr = '';
+    renderDrawer();
+  }));
+  body.querySelectorAll('[data-net]').forEach((b) => b.addEventListener('click', () => {
+    syncInputs();
+    cryptoNet = b.getAttribute('data-net');
+    renderDrawer();
+  }));
+  body.querySelector('#copyWalletBtn')?.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(wallet); } catch {}
+    showToast(`Copied ${cryptoNet} wallet address`);
+  });
+
+  document.getElementById('submitOrderBtn').addEventListener('click', () => {
+    syncInputs();
+    if (cart.length === 0) { checkoutErr = 'Add a rank or Points bundle first.'; renderDrawer(); return; }
+    if (checkoutPlayer.trim().length < 3) { checkoutErr = 'Enter your Minecraft username.'; renderDrawer(); return; }
+    if (payMethod !== 'crypto' && !checkoutEmail.includes('@')) { checkoutErr = 'Enter a valid receipt email.'; renderDrawer(); return; }
+    const pName = checkoutEdition === 'bedrock' && !checkoutPlayer.startsWith('.') ? `.${checkoutPlayer.trim()}` : checkoutPlayer.trim();
+    receipt = {
+      orderId: `CMC-${Math.floor(100000 + Math.random() * 900000)}`,
+      player: pName,
+      provider: payMethod === 'googlepay' ? 'Google Pay' : payMethod === 'crypto' ? `Crypto (${cryptoNet})` : 'Tebex',
+      total: `${fmtPrice(totalUsd)} ${paymentConfig.tebexCurrency}`,
+      tx: payMethod === 'crypto' ? checkoutTx.trim() : '',
+      commands: cart.map((i) => i.cmd.replace('{player}', pName)),
+    };
+    cart = [];
+    checkoutErr = '';
+    renderDrawer();
+  });
+}
+
+/* =====================================================================
+ * SPA Routing & Scroll Reveals (preserving Ascend motion)
+ * ===================================================================== */
+const ROUTES = ['home', 'ranks', 'points', 'rules', 'about', 'faq'];
+let currentRoute = 'home';
+
+function navigate(route, pushHash = true) {
+  if (!ROUTES.includes(route)) route = 'home';
+  currentRoute = route;
+  document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${route}`));
+  document.querySelectorAll('[data-route]').forEach((btn) => {
+    if (btn.classList.contains('nav-link') || btn.closest('.mobile-nav')) {
+      btn.classList.toggle('active', btn.getAttribute('data-route') === route);
+    }
+  });
+  document.getElementById('mobileNav').classList.remove('open');
+  document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', 'false');
+  if (pushHash) window.location.hash = route === 'home' ? '' : `/${route}`;
+  if (lenis) lenis.scrollTo(0, { immediate: true });
+  else window.scrollTo(0, 0);
+  requestAnimationFrame(triggerRevealsInActive);
+}
+
+document.querySelectorAll('[data-route]').forEach((el) => {
+  el.addEventListener('click', () => navigate(el.getAttribute('data-route')));
+});
+document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+  const open = document.getElementById('mobileNav').classList.toggle('open');
+  document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', String(open));
+});
+window.addEventListener('hashchange', () => {
+  const h = window.location.hash.replace(/^#\/?/, '').toLowerCase();
+  navigate(ROUTES.includes(h) ? h : 'home', false);
+});
+
+let lenis = null;
+const initialHash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
+navigate(ROUTES.includes(initialHash) ? initialHash : 'home', false);
+
+/* Lenis smooth scroll */
+const loadModule = (specifier) => import(/* @vite-ignore */ specifier);
+if (!prefersReducedMotion) {
+  loadModule('https://unpkg.com/lenis@1.3.23/dist/lenis.mjs')
+    .then(({ default: Lenis }) => {
+      lenis = new Lenis({ duration: 1.15, smoothWheel: true, touchMultiplier: 1.5 });
+    })
+    .catch(() => {});
+}
+
+/* =====================================================================
+ * WebGL Planet Scene (Exact Ascend Three.js r0.143.0 scene + texImage2D fix)
+ * ===================================================================== */
+Promise.all([
+  loadModule('three'),
+  loadModule('three/examples/jsm/postprocessing/EffectComposer.js'),
+  loadModule('three/examples/jsm/postprocessing/RenderPass.js'),
+  loadModule('three/examples/jsm/postprocessing/UnrealBloomPass.js'),
+  loadModule('three/examples/jsm/postprocessing/ShaderPass.js'),
+  loadModule('three/examples/jsm/shaders/GammaCorrectionShader.js'),
+  loadModule('three/examples/jsm/shaders/CopyShader.js'),
+]).then(([
+  THREE,
+  { EffectComposer },
+  { RenderPass },
+  { UnrealBloomPass },
+  { ShaderPass },
+  { GammaCorrectionShader },
+  { CopyShader },
+]) => {
+  const CONFIG = {
+    rimColor:'#c1faff', rimPower:2.4, nightLights:10, terrainDepth:0.33, terrainShade:1.3,
+    oceanGlint:0.45, oceanDeep:0.12, oceanFlow:3, oceanFlowSpeed:0.8, oceanFlowScale:2.1,
+    glowColor:'#3a6cff', glowIntensity:3.35, planetRadius:1.95, spin:0.03, initRotation:2.07,
+    tilt:0.37, autoRotate:0,
+    cloud1Height:1.005, cloud1Opacity:0.6, cloud1Spin:0.06,
+    cloud2Height:1.03, cloud2Opacity:0.5, cloud2Spin:0.14,
+    cloud3Height:1.075, cloud3Opacity:0.5, cloud3Spin:0.1,
+    bgColor:'#040a1e', flameColor:'#3a6cff', flameColor2:'#c1faff', flameAmt:0.15,
+    atmoColor:'#9fc4ff', atmoCount:320, atmoSize:22, atmoSpeed:0.8,
+    starColor:'#cfe0ff', starCount:1400, starSize:1.6, starFlicker:1,
+    markerColor:'#ffd27a', markerCount:60, markerSize:16, markerSpeed:0.5,
+  };
+  const LAYERS = { NONE:0, TORUS_SCENE:1, BLOOM_SCENE:2, ENTIRE_SCENE:3 };
+
+  const Lerp = (a, b, t) => a + (b - a) * t;
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const hexToVec3 = (hex) => {
+    const c = new THREE.Color(hex);
+    return new THREE.Vector3(c.r, c.g, c.b);
+  };
+  const sampleStops = (stops, p) => {
+    if (p <= stops[0].p) return stops[0].v;
+    if (p >= stops[stops.length - 1].p) return stops[stops.length - 1].v;
+    for (let i = 0; i < stops.length - 1; i++) {
+      const a = stops[i], b = stops[i + 1];
+      if (p >= a.p && p <= b.p) {
+        const t = (p - a.p) / (b.p - a.p);
+        const s = t * t * (3 - 2 * t);
+        return Lerp(a.v, b.v, s);
+      }
+    }
+    return stops[stops.length - 1].v;
+  };
+
+  const SNOISE_GLSL = `
+vec4 permute(vec4 x){return mod(((x*34.0)+1.0)*x, 289.0);}
+vec4 taylorInvSqrt(vec4 r){return 1.79284291400159 - 0.85373472095314 * r;}
+float snoise(vec3 v){
+  const vec2 C = vec2(1.0/6.0, 1.0/3.0); const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+  vec3 i = floor(v + dot(v, C.yyy)); vec3 x0 = v - i + dot(i, C.xxx);
+  vec3 g = step(x0.yzx, x0.xyz); vec3 l = 1.0 - g;
+  vec3 i1 = min(g.xyz, l.zxy); vec3 i2 = max(g.xyz, l.zxy);
+  vec3 x1 = x0 - i1 + 1.0 * C.xxx; vec3 x2 = x0 - i2 + 2.0 * C.xxx; vec3 x3 = x0 - 1.0 + 3.0 * C.xxx;
+  i = mod(i, 289.0);
+  vec4 p = permute(permute(permute(i.z + vec4(0.0, i1.z, i2.z, 1.0)) + i.y + vec4(0.0, i1.y, i2.y, 1.0)) + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+  float n_ = 1.0/7.0; vec3 ns = n_ * D.wyz - D.xzx;
+  vec4 j = p - 49.0 * floor(p * ns.z *ns.z);
+  vec4 x_ = floor(j * ns.z); vec4 y_ = floor(j - 7.0 * x_);
+  vec4 x = x_ *ns.x + ns.yyyy; vec4 y = y_ *ns.x + ns.yyyy; vec4 h = 1.0 - abs(x) - abs(y);
+  vec4 b0 = vec4(x.xy, y.xy); vec4 b1 = vec4(x.zw, y.zw);
+  vec4 s0 = floor(b0)*2.0 + 1.0; vec4 s1 = floor(b1)*2.0 + 1.0; vec4 sh = -step(h, vec4(0.0));
+  vec4 a0 = b0.xzyw + s0.xzyw*sh.xxyy; vec4 a1 = b1.xzyw + s1.xzyw*sh.zzww;
+  vec3 p0 = vec3(a0.xy,h.x); vec3 p1 = vec3(a0.zw,h.y); vec3 p2 = vec3(a1.xy,h.z); vec3 p3 = vec3(a1.zw,h.w);
+  vec4 norm = taylorInvSqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2, p2), dot(p3,p3)));
+  p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+  vec4 m = max(0.5 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0); m = m * m;
+  return 42.0 * dot(m*m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));
+}`;
+
+  const isSoftwareGl = (() => {
+    try {
+      const probe = document.createElement('canvas').getContext('webgl');
+      if (!probe) return true;
+      const ext = probe.getExtension('WEBGL_debug_renderer_info');
+      const gpu = String(probe.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : probe.RENDERER));
+      probe.getExtension('WEBGL_lose_context')?.loseContext();
+      return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+    } catch { return true; }
+  })();
+
+  /* Two live profiles: full-quality default vs user-enabled Performance mode */
+  const PROFILES = {
+    standard:    { dpr: 2.0, bloomScale: 1.0,  clouds: 3, atmo: 320, stars: 1400, markers: 60, useTorusPass: true,  minFrameMs: 0,  perfFlag: 0.0 },
+    performance: { dpr: 1.0, bloomScale: 0.35, clouds: 1, atmo: 90,  stars: 450,  markers: 30, useTorusPass: false, minFrameMs: 33, perfFlag: 1.0 },
+  };
+  let activeProfile = perfMode ? PROFILES.performance : PROFILES.standard;
+
+  const canvas = document.querySelector('.planet-canvas');
+  let width = window.innerWidth, height = window.innerHeight;
+  let dpr = Math.min(window.devicePixelRatio || 1, activeProfile.dpr);
+
+  const renderer = new THREE.WebGL1Renderer({
+    canvas,
+    antialias: true,
+    alpha: false,
+    powerPreference: perfMode ? 'low-power' : 'default',
+  });
+  renderer.setPixelRatio(dpr);
+  renderer.setSize(width, height);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.shadowMap.enabled = false;
+  renderer.autoClear = false;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x000000);
+
+  const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 200);
+  camera.position.set(0, 0, 8);
+  camera.layers.enable(LAYERS.TORUS_SCENE);
+  camera.layers.enable(LAYERS.BLOOM_SCENE);
+  camera.layers.enable(LAYERS.ENTIRE_SCENE);
+  scene.add(camera);
+
+  const ambientLight = new THREE.AmbientLight(0xffffff, 1.8);
+  ambientLight.layers.set(LAYERS.ENTIRE_SCENE);
+  scene.add(ambientLight);
+  const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
+  dirLight.position.set(0, 10, 2);
+  dirLight.layers.set(LAYERS.ENTIRE_SCENE);
+  scene.add(dirLight);
+
+  /* Composers resize dynamically between full resolution (standard) and 0.35x (performance) */
+  const rtParams = { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat };
+  let bw = Math.max(128, Math.floor(width * activeProfile.bloomScale));
+  let bh = Math.max(128, Math.floor(height * activeProfile.bloomScale));
+
+  const torusComposer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(bw, bh, rtParams));
+  torusComposer.renderToScreen = false;
+  torusComposer.setPixelRatio(1);
+  torusComposer.setSize(bw, bh);
+  torusComposer.addPass(new RenderPass(scene, camera));
+  torusComposer.addPass(new ShaderPass(GammaCorrectionShader));
+  torusComposer.addPass(new UnrealBloomPass(new THREE.Vector2(bw, bh), 0.22, 0.2, 0));
+  torusComposer.addPass(new ShaderPass(CopyShader));
+
+  const bloomComposer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(bw, bh, rtParams));
+  bloomComposer.renderToScreen = false;
+  bloomComposer.setPixelRatio(1);
+  bloomComposer.setSize(bw, bh);
+  bloomComposer.addPass(new RenderPass(scene, camera));
+  bloomComposer.addPass(new UnrealBloomPass(new THREE.Vector2(bw, bh), 0.5, 0.6, 0));
+  bloomComposer.addPass(new ShaderPass(GammaCorrectionShader));
+
+  const FinalPass = {
+    uniforms: {
+      iTime: { value: 0 },
+      tDiffuse: { value: null },
+      torusTexture: { value: null },
+      bloomTexture: { value: null },
+      uUseTorus: { value: activeProfile.useTorusPass ? 1.0 : 0.0 },
+      uBg: { value: hexToVec3(CONFIG.bgColor) },
+      uFlameA: { value: hexToVec3(CONFIG.flameColor) },
+      uFlameB: { value: hexToVec3(CONFIG.flameColor2) },
+      uFlameAmt: { value: CONFIG.flameAmt },
+      uResolution: { value: new THREE.Vector2(width, height) },
+    },
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `
+      uniform float iTime;
+      uniform sampler2D tDiffuse;
+      uniform sampler2D torusTexture;
+      uniform sampler2D bloomTexture;
+      uniform float uUseTorus;
+      uniform vec3 uBg;
+      uniform vec3 uFlameA;
+      uniform vec3 uFlameB;
+      uniform float uFlameAmt;
+      uniform vec2 uResolution;
+      varying vec2 vUv;
+      float hash21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+      float vnoise(vec2 p){
+        vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hash21(i), hash21(i + vec2(1.0, 0.0)), f.x), mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x), f.y);
+      }
+      void main(){
+        vec2 uv = vUv;
+        float aspect = uResolution.x / max(uResolution.y, 1.0);
+        vec3 baseCol = texture2D(tDiffuse, uv).rgb;
+        vec3 torusCol = uUseTorus > 0.5 ? texture2D(torusTexture, uv).rgb : vec3(0.0);
+        vec3 bloomCol = texture2D(bloomTexture, uv).rgb;
+        vec2 center = (uv - 0.5) * vec2(aspect, 1.0);
+        vec3 bg = mix(uBg * 1.18, uBg * 0.42, smoothstep(0.0, 1.15, length(center)));
+        float swirl = 0.6 * vnoise(uv * 3.0 + vec2(iTime * 0.04, -iTime * 0.03)) + 0.4 * vnoise(uv * 5.2 - vec2(iTime * 0.05, iTime * 0.02));
+        float topLeft = smoothstep(0.95, 0.0, length((uv - vec2(0.0, 1.0)) * vec2(aspect * 0.65, 1.0)));
+        float botRight = smoothstep(1.05, 0.0, length((uv - vec2(1.0, 0.0)) * vec2(aspect * 0.65, 1.0)));
+        vec3 flame = (uFlameA * topLeft + mix(uFlameA, uFlameB, 0.35) * botRight) * (0.45 + 0.75 * swirl) * uFlameAmt;
+        vec3 col = bg + flame + baseCol + torusCol * 0.5 + bloomCol * 0.72;
+        col = col / (1.0 + col * 0.22);
+        col *= mix(0.84, 1.0, smoothstep(1.45, 0.35, length(center)));
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `,
+  };
+  const finalComposer = new EffectComposer(renderer);
+  finalComposer.setPixelRatio(dpr);
+  finalComposer.addPass(new RenderPass(scene, camera));
+  const finalPass = new ShaderPass(FinalPass);
+  if (torusComposer) finalPass.uniforms.torusTexture.value = torusComposer.renderTarget1.texture;
+  finalPass.uniforms.bloomTexture.value = bloomComposer.renderTarget1.texture;
+  finalComposer.addPass(finalPass);
+
+  /* Full-resolution procedural Earth textures (generated once at startup) */
+  function createEarthTextures() {
+    const W = 1024, H = 512;
+    const scale = W / 1024;
+    const aC = document.createElement('canvas'); aC.width = W; aC.height = H; const aCtx = aC.getContext('2d');
+    const mC = document.createElement('canvas'); mC.width = W; mC.height = H; const mCtx = mC.getContext('2d');
+    const lC = document.createElement('canvas'); lC.width = W; lC.height = H; const lCtx = lC.getContext('2d');
+    const px = (lon, lat) => [((lon + 180) / 360) * W, ((90 - lat) / 180) * H];
+    const poly = (ctx, c) => { ctx.beginPath(); c.forEach(([lo, la], i) => { const [x, y] = px(lo, la); if (!i) ctx.moveTo(x, y); else ctx.lineTo(x, y); }); ctx.closePath(); ctx.fill(); };
+    const CONTINENTS = [
+      [[-168,66],[-158,70],[-130,70],[-110,69],[-94,72],[-82,63],[-64,60],[-56,52],[-66,44],[-76,35],[-81,25],[-84,30],[-90,29],[-97,26],[-95,18],[-87,21],[-83,10],[-78,8],[-84,12],[-93,15],[-106,20],[-112,28],[-117,32],[-124,42],[-130,54],[-142,60],[-158,58],[-165,62]],
+      [[-52,60],[-42,60],[-20,70],[-18,80],[-38,83],[-60,81],[-68,75],[-56,66]],
+      [[-78,10],[-70,12],[-60,8],[-50,0],[-35,-6],[-38,-14],[-42,-23],[-50,-30],[-58,-38],[-65,-46],[-68,-55],[-74,-52],[-72,-40],[-70,-22],[-78,-12],[-81,-4],[-79,3]],
+      [[-9,37],[-9,43],[-2,43],[2,51],[8,54],[10,59],[18,60],[22,66],[30,70],[48,68],[58,60],[54,48],[40,42],[28,41],[22,38],[14,40],[10,44],[2,42],[-4,36]],
+      [[-6,50],[2,51],[1,54],[-3,58],[-7,56]],
+      [[-17,15],[-16,22],[-10,32],[0,36],[12,35],[22,32],[32,31],[39,20],[43,12],[51,11],[48,3],[40,-6],[40,-18],[34,-26],[28,-34],[18,-35],[15,-22],[12,-6],[6,4],[-6,5],[-14,9]],
+      [[44,-25],[47,-25],[50,-14],[47,-12],[44,-18]],
+      [[26,41],[40,43],[46,56],[58,64],[78,72],[108,74],[138,70],[170,66],[164,54],[144,50],[135,44],[124,40],[121,31],[118,22],[106,18],[102,8],[98,16],[88,22],[80,8],[72,18],[64,25],[52,22],[44,12],[36,28],[32,36]],
+      [[130,31],[136,34],[141,38],[144,44],[140,42],[135,36],[130,33]],
+      [[96,5],[105,-6],[115,-8],[118,-2],[112,2],[103,1]],
+      [[120,-6],[135,-4],[146,-8],[142,-2],[128,1]],
+      [[114,-22],[122,-16],[135,-12],[142,-11],[149,-18],[153,-28],[149,-38],[138,-35],[128,-32],[115,-34],[113,-27]],
+      [[168,-46],[172,-42],[177,-36],[174,-41],[170,-46]],
+      [[-180,-72],[-130,-70],[-80,-74],[-40,-76],[0,-70],[60,-68],[120,-66],[180,-72],[180,-90],[-180,-90]],
+    ];
+    mCtx.fillStyle = '#000'; mCtx.fillRect(0, 0, W, H);
+    mCtx.fillStyle = '#fff'; mCtx.filter = `blur(${Math.max(1.5, 3.2 * scale)}px)`;
+    CONTINENTS.forEach((c) => poly(mCtx, c));
+    mCtx.filter = 'none';
+    const maskImg = mCtx.getImageData(0, 0, W, H); const md = maskImg.data;
+    const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123; return s - Math.floor(s); };
+    const vn = (x, y) => {
+      const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+      const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+      const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
+      return (a + (b - a) * u) + ((c - a) + (a - b - c + d) * u) * v;
+    };
+    const fbm = (x, y) => vn(x, y) * 0.55 + vn(x * 2.04, y * 2.04) * 0.28 + vn(x * 4.1, y * 4.1) * 0.17;
+    const ss = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+    const aImg = aCtx.createImageData(W, H); const ad = aImg.data; const landCoords = [];
+    const coordStep = Math.max(2, Math.round(4 * scale));
+    const nScale = 0.025 / scale;
+
+    for (let y = 0; y < H; y++) {
+      const lat = 90 - (y / H) * 180; const aLat = Math.abs(lat);
+      for (let x = 0; x < W; x++) {
+        const i = (y * W + x) * 4;
+        const n = fbm(x * nScale, y * nScale);
+        const lv = md[i] / 255 + (n - 0.5) * 0.44;
+        if (lv <= 0.48) {
+          const sh = clamp((lv - 0.25) / 0.23, 0, 1);
+          ad[i] = Lerp(5, 16, sh * sh); ad[i + 1] = Lerp(16, 56, sh * sh); ad[i + 2] = Lerp(44, 108, sh); ad[i + 3] = 255;
+          md[i] = 255; md[i + 1] = 0; md[i + 2] = 0; md[i + 3] = 255;
+        } else {
+          const ev = clamp((lv - 0.48) / 0.62, 0, 1);
+          /* Pre-baked subtle relief ridge shading replaces 3 expensive per-fragment snoise calls */
+          const ridge = 0.88 + 0.28 * ev;
+          let r, g, b;
+          if (aLat > 68) { r = Lerp(170, 218, ev); g = Lerp(190, 232, ev); b = Lerp(215, 248, ev); }
+          else if (aLat > 16 && aLat < 34 && n > 0.47) { r = Lerp(84, 134, ev); g = Lerp(74, 114, ev); b = Lerp(56, 86, ev); }
+          else { r = Lerp(22, 68, ev); g = Lerp(56, 92, ev); b = Lerp(46, 78, ev); }
+          const ic = ss(0.72, 0.94, ev);
+          ad[i] = Math.min(255, Lerp(r, 200, ic) * ridge);
+          ad[i + 1] = Math.min(255, Lerp(g, 218, ic) * ridge);
+          ad[i + 2] = Math.min(255, Lerp(b, 236, ic) * ridge);
+          ad[i + 3] = 255;
+          md[i] = 0; md[i + 1] = Math.round(ev * 255); md[i + 2] = 0; md[i + 3] = 255;
+          if (aLat < 62 && x % coordStep === 0 && y % coordStep === 0 && lv > 0.62) landCoords.push({ lon: (x / W) * 360 - 180, lat });
+        }
+      }
+    }
+    aCtx.putImageData(aImg, 0, 0); mCtx.putImageData(maskImg, 0, 0);
+
+    lCtx.fillStyle = '#000'; lCtx.fillRect(0, 0, W, H);
+    const CITIES = [[-74,40,18],[-87,42,13],[-118,34,15],[-122,38,11],[-95,30,10],[-46,-23,14],[-58,-34,11],[0,51,14],[2,49,13],[10,50,15],[12,42,11],[14,52,11],[28,41,12],[37,56,12],[31,30,13],[28,-26,9],[55,25,11],[72,19,14],[77,28,15],[88,22,12],[100,14,10],[104,1,10],[121,31,18],[116,40,17],[114,22,16],[127,37,12],[139,35,17],[151,-34,10]];
+    let seed = 1337; const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    CITIES.forEach(([lo, la, rad]) => {
+      const [cx, cy] = px(lo, la);
+      const rScaled = rad * scale;
+      const gr = lCtx.createRadialGradient(cx, cy, 0, cx, cy, rScaled * 1.45);
+      gr.addColorStop(0, 'rgba(255,224,150,.95)'); gr.addColorStop(0.35, 'rgba(255,178,86,.55)'); gr.addColorStop(1, 'rgba(255,130,40,0)');
+      lCtx.fillStyle = gr; lCtx.beginPath(); lCtx.arc(cx, cy, rScaled * 1.45, 0, Math.PI * 2); lCtx.fill();
+      const dots = 20;
+      for (let k = 0; k < dots; k++) {
+        const a = rand() * Math.PI * 2, d = Math.pow(rand(), 1.6) * rScaled * 1.8, sz = (0.7 + rand() * 1.4) * Math.max(0.7, scale);
+        lCtx.fillStyle = `rgba(255,214,132,${0.4 + rand() * 0.6})`;
+        lCtx.fillRect(cx + Math.cos(a) * d, cy + Math.sin(a) * d * 0.72, sz, sz);
+      }
+    });
+
+    const earthMap = new THREE.CanvasTexture(aC); earthMap.encoding = THREE.sRGBEncoding; earthMap.wrapS = THREE.RepeatWrapping;
+    const maskMap = new THREE.CanvasTexture(mC); maskMap.generateMipmaps = false; maskMap.minFilter = THREE.LinearFilter; maskMap.magFilter = THREE.LinearFilter; maskMap.wrapS = THREE.RepeatWrapping;
+    const lightsMap = new THREE.CanvasTexture(lC); lightsMap.encoding = THREE.sRGBEncoding; lightsMap.wrapS = THREE.RepeatWrapping;
+    return { earthMap, maskMap, lightsMap, landCoords };
+  }
+
+  const { earthMap, maskMap, lightsMap, landCoords } = createEarthTextures();
+  const planetRoot = new THREE.Group(); planetRoot.rotation.z = CONFIG.tilt; scene.add(planetRoot);
+  const planetSpinGroup = new THREE.Group(); planetSpinGroup.rotation.y = CONFIG.initRotation; planetRoot.add(planetSpinGroup);
+  const sunDir = new THREE.Vector3(0.58, 0.36, 0.72).normalize();
+
+  const planetUniforms = {
+    iTime: { value: 0 }, uPerfMode: { value: activeProfile.perfFlag }, uEarthMap: { value: earthMap }, uMaskMap: { value: maskMap }, uLightsMap: { value: lightsMap },
+    uSunDir: { value: sunDir }, uRimColor: { value: hexToVec3(CONFIG.rimColor) }, uRimPower: { value: CONFIG.rimPower },
+    uNightLights: { value: CONFIG.nightLights }, uTerrainShade: { value: CONFIG.terrainShade },
+    uOceanGlint: { value: CONFIG.oceanGlint }, uOceanDeep: { value: CONFIG.oceanDeep }, uOceanFlow: { value: CONFIG.oceanFlow },
+    uOceanFlowSpeed: { value: CONFIG.oceanFlowSpeed }, uOceanFlowScale: { value: CONFIG.oceanFlowScale },
+  };
+  const planetMesh = new THREE.Mesh(
+    new THREE.SphereGeometry(CONFIG.planetRadius, 80, 56),
+    new THREE.ShaderMaterial({
+      uniforms: planetUniforms,
+      vertexShader: `varying vec2 vUv; varying vec3 vNormalW; varying vec3 vPosW; varying vec3 vObjPos; void main(){ vUv = uv; vObjPos = normalize(position); vec4 wp = modelMatrix * vec4(position, 1.0); vPosW = wp.xyz; vNormalW = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * wp; }`,
+      fragmentShader: `
+        uniform float iTime; uniform float uPerfMode; uniform sampler2D uEarthMap; uniform sampler2D uMaskMap; uniform sampler2D uLightsMap;
+        uniform vec3 uSunDir; uniform vec3 uRimColor; uniform float uRimPower; uniform float uNightLights;
+        uniform float uTerrainShade; uniform float uOceanGlint; uniform float uOceanDeep;
+        uniform float uOceanFlow; uniform float uOceanFlowSpeed; uniform float uOceanFlowScale;
+        varying vec2 vUv; varying vec3 vNormalW; varying vec3 vPosW; varying vec3 vObjPos;
+        void main(){
+          vec3 N = normalize(vNormalW); vec3 V = normalize(cameraPosition - vPosW); vec3 L = normalize(uSunDir);
+          vec3 albedo = texture2D(uEarthMap, vUv).rgb; vec2 md = texture2D(uMaskMap, vUv).rg;
+          float isOcean = md.r; float elev = md.g; vec3 lights = texture2D(uLightsMap, vUv).rgb;
+          float ndl = dot(N, L); float day = smoothstep(-0.14, 0.24, ndl); float night = smoothstep(0.06, -0.26, ndl);
+          float tFlow = iTime * 0.28 * uOceanFlowSpeed;
+          float f1 = sin(vObjPos.x * uOceanFlowScale * 4.2 + tFlow) * cos(vObjPos.y * uOceanFlowScale * 3.8 - tFlow * 0.7) * sin(vObjPos.z * uOceanFlowScale * 4.5 + tFlow * 0.5);
+          if (uPerfMode < 0.5) {
+            float f2 = sin(vObjPos.y * uOceanFlowScale * 7.6 - tFlow * 1.15 + vObjPos.z * 5.1) * 0.5;
+            f1 = f1 * 0.7 + f2 * 0.3;
           }
-        } catch (e) {}
-      })();
-    </script>
-  </head>
-  <body class="bg-[#F3F4F6] text-[#111318] dark:bg-[#0D0F12] dark:text-[#F0F2F5] antialiased selection:bg-[#146C43]/20 selection:text-[#0E4F31] dark:selection:bg-[#49B080]/25 dark:selection:text-[#D9F2E5]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+          vec3 oceanTint = mix(albedo * (0.85 + uOceanDeep), albedo * (1.05 + 0.14 * uOceanFlow * 0.25), clamp(0.5 + 0.5 * f1, 0.0, 1.0));
+          float landShade = uPerfMode < 0.5 ? (0.80 + elev * uTerrainShade * 0.34) : (0.84 + elev * uTerrainShade * 0.26);
+          vec3 surf = mix(albedo * landShade, oceanTint, isOcean);
+          vec3 diffuse = surf * (0.05 + day * 1.15) + vec3(0.18, 0.34, 0.62) * smoothstep(-0.16, 0.02, ndl) * smoothstep(0.18, -0.02, ndl) * 0.2;
+          float spec = pow(max(dot(N, normalize(L + V)), 0.0), 38.0) * isOcean * uOceanGlint * day;
+          float fres = pow(1.0 - max(dot(N, V), 0.0), uRimPower);
+          gl_FragColor = vec4(diffuse + vec3(0.75, 0.90, 1.0) * spec * 1.4 + lights * night * (uNightLights * 0.19) + uRimColor * fres * (0.35 + 0.78 * day), 1.0);
+        }
+      `,
+    })
+  );
+  planetMesh.layers.set(LAYERS.ENTIRE_SCENE);
+  planetSpinGroup.add(planetMesh);
+
+  const cloudDefs = [
+    { h: CONFIG.cloud1Height, op: CONFIG.cloud1Opacity, spin: CONFIG.cloud1Spin, scale: 2.3, seed: 1.7 },
+    { h: CONFIG.cloud2Height, op: CONFIG.cloud2Opacity, spin: CONFIG.cloud2Spin, scale: 3.1, seed: 5.3 },
+    { h: CONFIG.cloud3Height, op: CONFIG.cloud3Opacity, spin: CONFIG.cloud3Spin, scale: 1.85, seed: 9.1 },
+  ];
+
+  const cloudShells = cloudDefs.map((cfg, idx) => {
+    const uniforms = { iTime: { value: 0 }, uPerfMode: { value: activeProfile.perfFlag }, uOpacity: { value: cfg.op }, uScale: { value: cfg.scale }, uSeed: { value: cfg.seed }, uSunDir: { value: sunDir }, uRimColor: { value: hexToVec3(CONFIG.rimColor) } };
+    const mesh = new THREE.Mesh(
+      new THREE.SphereGeometry(CONFIG.planetRadius * cfg.h, 52, 38),
+      new THREE.ShaderMaterial({
+        uniforms, transparent: true, depthWrite: false,
+        vertexShader: `varying vec3 vObjPos; varying vec3 vNormalW; varying vec3 vPosW; void main(){ vObjPos = normalize(position); vec4 wp = modelMatrix * vec4(position, 1.0); vPosW = wp.xyz; vNormalW = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * wp; }`,
+        fragmentShader: `${SNOISE_GLSL} uniform float iTime; uniform float uPerfMode; uniform float uOpacity; uniform float uScale; uniform float uSeed; uniform vec3 uSunDir; uniform vec3 uRimColor; varying vec3 vObjPos; varying vec3 vNormalW; varying vec3 vPosW; void main(){ vec3 p = vObjPos * uScale + vec3(uSeed, iTime * 0.015, -iTime * 0.01); float n = snoise(p) * 0.62 + snoise(p * 2.15 + 3.4) * 0.28; if (uPerfMode < 0.5) n += snoise(p * 4.4 - 1.2) * 0.1; float c = smoothstep(0.18, 0.68, n); if(c < 0.02) discard; vec3 N = normalize(vNormalW); vec3 V = normalize(cameraPosition - vPosW); float day = smoothstep(-0.22, 0.35, dot(N, normalize(uSunDir))); vec3 col = mix(vec3(0.10,0.20,0.40), vec3(0.86,0.94,1.0), day) + uRimColor * pow(1.0 - max(dot(N, V), 0.0), 2.5) * 0.35; gl_FragColor = vec4(col, c * uOpacity * (0.28 + 0.72 * day)); }`,
+      })
+    );
+    mesh.layers.set(LAYERS.ENTIRE_SCENE);
+    mesh.visible = idx < activeProfile.clouds;
+    planetRoot.add(mesh);
+    return { mesh, uniforms, spin: cfg.spin };
+  });
+
+  /* Black depth occluders for bloom & torus passes */
+  const occGeo = new THREE.SphereGeometry(CONFIG.planetRadius * 0.995, 44, 31);
+  const occMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
+  const bloomOcc = new THREE.Mesh(occGeo, occMat); bloomOcc.layers.set(LAYERS.BLOOM_SCENE); planetRoot.add(bloomOcc);
+  const torusOcc = new THREE.Mesh(occGeo, occMat); torusOcc.layers.set(LAYERS.TORUS_SCENE); planetRoot.add(torusOcc);
+
+  const haloMesh = new THREE.Mesh(
+    new THREE.SphereGeometry(CONFIG.planetRadius * 1.19, 44, 31),
+    new THREE.ShaderMaterial({
+      uniforms: { uGlowColor: { value: hexToVec3(CONFIG.glowColor) }, uRimColor: { value: hexToVec3(CONFIG.rimColor) }, uIntensity: { value: CONFIG.glowIntensity } },
+      side: THREE.BackSide, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false,
+      vertexShader: `varying vec3 vNormalW; varying vec3 vPosW; void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vPosW = wp.xyz; vNormalW = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * wp; }`,
+      fragmentShader: `uniform vec3 uGlowColor; uniform vec3 uRimColor; uniform float uIntensity; varying vec3 vNormalW; varying vec3 vPosW; void main(){ float d = dot(normalize(vNormalW), normalize(cameraPosition - vPosW)); float f = pow(clamp(-d, 0.0, 1.0), 2.8); float r = f * (uIntensity * 0.42); gl_FragColor = vec4(mix(uGlowColor, uRimColor, f * 0.45) * r, clamp(r, 0.0, 1.0)); }`,
+    })
+  );
+  haloMesh.layers.set(LAYERS.BLOOM_SCENE);
+  planetRoot.add(haloMesh);
+
+  const orbitRing = new THREE.Mesh(new THREE.TorusGeometry(CONFIG.planetRadius * 1.38, 0.0045, 6, 96), new THREE.MeshBasicMaterial({ color: 0x6ea8ff, transparent: true, opacity: 0.22 }));
+  orbitRing.rotation.x = Math.PI * 0.44; orbitRing.rotation.y = 0.22;
+  orbitRing.layers.set(activeProfile.useTorusPass ? LAYERS.TORUS_SCENE : LAYERS.BLOOM_SCENE);
+  planetRoot.add(orbitRing);
+
+  const mMax = Math.min(CONFIG.markerCount, Math.max(landCoords.length, 1));
+  const mPos = new Float32Array(mMax * 3), mPhase = new Float32Array(mMax);
+  const mStep = Math.max(1, Math.floor(landCoords.length / mMax));
+  for (let i = 0; i < mMax; i++) {
+    const pick = landCoords[(i * mStep * 17) % landCoords.length] || { lon: (i * 37) % 360 - 180, lat: ((i * 53) % 100) - 50 };
+    const phi = THREE.MathUtils.degToRad(90 - pick.lat), theta = THREE.MathUtils.degToRad(pick.lon + 180), r = CONFIG.planetRadius * 1.012;
+    mPos[i * 3] = -r * Math.sin(phi) * Math.cos(theta); mPos[i * 3 + 1] = r * Math.cos(phi); mPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+    mPhase[i] = (i / mMax) + ((i * 0.37) % 1.0);
+  }
+  const mGeo = new THREE.BufferGeometry(); mGeo.setAttribute('position', new THREE.BufferAttribute(mPos, 3)); mGeo.setAttribute('aPhase', new THREE.BufferAttribute(mPhase, 1));
+  mGeo.setDrawRange(0, Math.min(activeProfile.markers, mMax));
+  const markerUniforms = { iTime: { value: 0 }, uColor: { value: hexToVec3(CONFIG.markerColor) }, uSize: { value: CONFIG.markerSize }, uSpeed: { value: CONFIG.markerSpeed }, uPixelRatio: { value: dpr } };
+  const markerPoints = new THREE.Points(mGeo, new THREE.ShaderMaterial({
+    uniforms: markerUniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `attribute float aPhase; uniform float uSize; uniform float uPixelRatio; varying float vPhase; varying float vFacing; void main(){ vPhase = aPhase; vec4 wp = modelMatrix * vec4(position, 1.0); vFacing = smoothstep(-0.05, 0.25, dot(normalize(mat3(modelMatrix) * normalize(position)), normalize(cameraPosition - wp.xyz))); vec4 mv = viewMatrix * wp; gl_PointSize = uSize * uPixelRatio * (6.0 / max(-mv.z, 1.0)) * vFacing; gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform float iTime; uniform vec3 uColor; uniform float uSpeed; varying float vPhase; varying float vFacing; void main(){ if(vFacing < 0.02) discard; float d = length(gl_PointCoord - 0.5) * 2.0; if(d > 1.0) discard; float t = fract(iTime * uSpeed + vPhase); float ring = smoothstep(0.08, 0.0, abs(d - t * 0.92)) * (1.0 - t); gl_FragColor = vec4(uColor * (1.1 + ring * 0.6), (smoothstep(0.28, 0.0, d) * 0.95 + ring * 0.85) * vFacing); }`,
+  }));
+  markerPoints.layers.set(LAYERS.BLOOM_SCENE);
+  planetSpinGroup.add(markerPoints);
+
+  const aMax = CONFIG.atmoCount;
+  const aPos = new Float32Array(aMax * 3), aSeed = new Float32Array(aMax);
+  for (let i = 0; i < aMax; i++) {
+    const r = CONFIG.planetRadius * (1.16 + Math.random() * 0.82), th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+    aPos[i * 3] = r * Math.sin(ph) * Math.cos(th); aPos[i * 3 + 1] = r * Math.cos(ph); aPos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th); aSeed[i] = Math.random();
+  }
+  const aGeo = new THREE.BufferGeometry(); aGeo.setAttribute('position', new THREE.BufferAttribute(aPos, 3)); aGeo.setAttribute('aSeed', new THREE.BufferAttribute(aSeed, 1));
+  aGeo.setDrawRange(0, Math.min(activeProfile.atmo, aMax));
+  const atmoUniforms = { iTime: { value: 0 }, uColor: { value: hexToVec3(CONFIG.atmoColor) }, uSize: { value: CONFIG.atmoSize }, uSpeed: { value: CONFIG.atmoSpeed }, uPixelRatio: { value: dpr } };
+  const atmoPoints = new THREE.Points(aGeo, new THREE.ShaderMaterial({
+    uniforms: atmoUniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `attribute float aSeed; uniform float iTime; uniform float uSize; uniform float uSpeed; uniform float uPixelRatio; varying float vAlpha; void main(){ vec3 p = position; p.y += sin(iTime * 0.35 * uSpeed + aSeed * 12.0) * 0.12; p.x += cos(iTime * 0.25 * uSpeed + aSeed * 9.0) * 0.08; vAlpha = 0.22 + 0.32 * sin(iTime * 0.7 * uSpeed + aSeed * 18.0); vec4 mv = modelViewMatrix * vec4(p, 1.0); gl_PointSize = uSize * uPixelRatio * (3.0 / max(-mv.z, 1.0)) * (0.45 + 0.55 * aSeed); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform vec3 uColor; varying float vAlpha; void main(){ float d = length(gl_PointCoord - 0.5) * 2.0; if(d > 1.0) discard; gl_FragColor = vec4(uColor, pow(1.0 - d, 2.6) * vAlpha); }`,
+  }));
+  atmoPoints.layers.set(LAYERS.ENTIRE_SCENE);
+  planetRoot.add(atmoPoints);
+
+  const sMax = CONFIG.starCount;
+  const sPos = new Float32Array(sMax * 3), sPhase = new Float32Array(sMax);
+  for (let i = 0; i < sMax; i++) {
+    const r = 18 + Math.random() * 52, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+    sPos[i * 3] = r * Math.sin(ph) * Math.cos(th); sPos[i * 3 + 1] = r * Math.cos(ph); sPos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th); sPhase[i] = Math.random();
+  }
+  const sGeo = new THREE.BufferGeometry(); sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3)); sGeo.setAttribute('aPhase', new THREE.BufferAttribute(sPhase, 1));
+  sGeo.setDrawRange(0, Math.min(activeProfile.stars, sMax));
+  const starUniforms = { iTime: { value: 0 }, uColor: { value: hexToVec3(CONFIG.starColor) }, uSize: { value: CONFIG.starSize }, uFlicker: { value: CONFIG.starFlicker }, uPixelRatio: { value: dpr } };
+  const starPoints = new THREE.Points(sGeo, new THREE.ShaderMaterial({
+    uniforms: starUniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `attribute float aPhase; uniform float iTime; uniform float uSize; uniform float uFlicker; uniform float uPixelRatio; varying float vBright; void main(){ vBright = (0.65 + 0.35 * sin(iTime * (1.2 + aPhase * 2.6) * uFlicker + aPhase * 40.0)) * (0.35 + 0.65 * aPhase); gl_PointSize = (uSize * uPixelRatio * 2.2) * (0.55 + 0.7 * aPhase); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `uniform vec3 uColor; varying float vBright; void main(){ float d = length(gl_PointCoord - 0.5) * 2.0; if(d > 1.0) discard; gl_FragColor = vec4(uColor, pow(1.0 - d, 2.0) * vBright); }`,
+  }));
+  starPoints.layers.set(LAYERS.ENTIRE_SCENE);
+  scene.add(starPoints);
+
+  const xStops = [{ p:0, v:0 }, { p:0.28, v:-1.55 }, { p:0.62, v:1.65 }, { p:1, v:0 }];
+  const yStops = [{ p:0, v:-1.72 }, { p:0.28, v:-0.18 }, { p:0.62, v:0.08 }, { p:1, v:-1.18 }];
+  const zStops = [{ p:0, v:5.75 }, { p:0.28, v:8.10 }, { p:0.62, v:7.75 }, { p:1, v:8.35 }];
+  const rStops = [{ p:0, v:0 }, { p:0.5, v:1.15 }, { p:1, v:2.35 }];
+
+  let curX = 0, curY = prefersReducedMotion ? -1.72 : -2.65, curZ = 5.75, curRot = 0;
+  let elapsed = 0, lastTs = performance.now(), lastDrawTs = 0, paused = document.hidden;
+
+  function applyWebglSize() {
+    width = window.innerWidth; height = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, activeProfile.dpr);
+    bw = Math.max(128, Math.floor(width * activeProfile.bloomScale));
+    bh = Math.max(128, Math.floor(height * activeProfile.bloomScale));
+    camera.aspect = width / height; camera.updateProjectionMatrix();
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(width, height);
+    torusComposer.setSize(bw, bh);
+    bloomComposer.setSize(bw, bh);
+    finalComposer.setPixelRatio(dpr);
+    finalComposer.setSize(width, height);
+    finalPass.uniforms.uResolution.value.set(width, height);
+    markerUniforms.uPixelRatio.value = dpr;
+    atmoUniforms.uPixelRatio.value = dpr;
+    starUniforms.uPixelRatio.value = dpr;
+  }
+
+  onPerfModeChange = (on) => {
+    activeProfile = on ? PROFILES.performance : PROFILES.standard;
+    planetUniforms.uPerfMode.value = activeProfile.perfFlag;
+    for (let i = 0; i < cloudShells.length; i++) {
+      cloudShells[i].mesh.visible = i < activeProfile.clouds;
+      cloudShells[i].uniforms.uPerfMode.value = activeProfile.perfFlag;
+    }
+    orbitRing.layers.set(activeProfile.useTorusPass ? LAYERS.TORUS_SCENE : LAYERS.BLOOM_SCENE);
+    finalPass.uniforms.uUseTorus.value = activeProfile.useTorusPass ? 1.0 : 0.0;
+    mGeo.setDrawRange(0, Math.min(activeProfile.markers, mMax));
+    aGeo.setDrawRange(0, Math.min(activeProfile.atmo, aMax));
+    sGeo.setDrawRange(0, Math.min(activeProfile.stars, sMax));
+    applyWebglSize();
+    if (!paused) renderFrame();
+  };
+
+  function renderFrame() {
+    renderer.clear();
+    if (activeProfile.useTorusPass) {
+      camera.layers.set(LAYERS.TORUS_SCENE);
+      torusComposer.render();
+      finalPass.uniforms.torusTexture.value = torusComposer.readBuffer.texture;
+    }
+    camera.layers.set(LAYERS.BLOOM_SCENE);
+    bloomComposer.render();
+    finalPass.uniforms.bloomTexture.value = bloomComposer.readBuffer.texture;
+
+    camera.layers.set(LAYERS.ENTIRE_SCENE);
+    finalComposer.render();
+  }
+
+  function afterDraw(cb) {
+    const gl = renderer.getContext();
+    if (gl && typeof gl.fenceSync === 'function') {
+      const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+      gl.flush();
+      const poll = () => {
+        if (paused) { gl.deleteSync(sync); return; }
+        const st = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
+        if (st === gl.UNSIGNALED) window.setTimeout(poll, 5);
+        else { gl.deleteSync(sync); window.setTimeout(cb, 80); }
+      };
+      window.setTimeout(poll, 5);
+    } else window.setTimeout(cb, 80);
+  }
+
+  function scheduleNext() {
+    if (paused) return;
+    if (isSoftwareGl) afterDraw(() => tick(performance.now()));
+    else requestAnimationFrame(tick);
+  }
+
+  function tick(ts) {
+    if (paused) return;
+    if (activeProfile.minFrameMs > 0 && ts - lastDrawTs < activeProfile.minFrameMs) {
+      if (lenis) lenis.raf(ts);
+      requestAnimationFrame(tick);
+      return;
+    }
+    const dt = Math.min((ts - lastTs) / 1000, 0.05);
+    lastTs = ts; lastDrawTs = ts; elapsed += dt;
+    if (lenis) lenis.raf(ts);
+
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const prog = currentRoute === 'home' ? clamp((window.scrollY || 0) / maxScroll, 0, 1) : 0.42;
+    const damp = prefersReducedMotion ? 1 : 1 - Math.exp(-4.5 * dt);
+    curX = Lerp(curX, sampleStops(xStops, prog), damp);
+    curY = Lerp(curY, sampleStops(yStops, prog), damp);
+    curZ = Lerp(curZ, sampleStops(zStops, prog), damp);
+    curRot = Lerp(curRot, sampleStops(rStops, prog), damp);
+
+    planetRoot.position.set(curX, curY, 0);
+    camera.position.z = curZ;
+    planetSpinGroup.rotation.y = CONFIG.initRotation + elapsed * CONFIG.spin + curRot;
+    for (let i = 0; i < cloudShells.length; i++) {
+      const s = cloudShells[i];
+      if (!s.mesh.visible) continue;
+      s.mesh.rotation.y = elapsed * s.spin + curRot * 0.65;
+      s.uniforms.iTime.value = elapsed;
+    }
+    orbitRing.rotation.z = elapsed * 0.04;
+    planetUniforms.iTime.value = elapsed;
+    atmoUniforms.iTime.value = elapsed;
+    starUniforms.iTime.value = elapsed;
+    markerUniforms.iTime.value = elapsed;
+    finalPass.uniforms.iTime.value = elapsed;
+
+    renderFrame();
+    scheduleNext();
+  }
+
+  /* Pause WebGL & animation loop when tab is hidden */
+  document.addEventListener('visibilitychange', () => {
+    paused = document.hidden;
+    if (!paused) {
+      lastTs = performance.now();
+      scheduleNext();
+    }
+  });
+
+  /* Debounced resize avoids thrashing WebGL render targets on mobile address-bar toggles */
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(applyWebglSize, 150);
+  });
+
+  /* Defer first frame by one rAF so HTML/CSS hero typography paints first */
+  requestAnimationFrame(() => {
+    if (isSoftwareGl) { renderFrame(); afterDraw(() => tick(performance.now())); }
+    else requestAnimationFrame(tick);
+  });
+}).catch(() => {
+  const c = document.querySelector('.planet-canvas');
+  if (c) c.style.background = 'radial-gradient(65% 55% at 50% 85%, rgba(58,108,255,0.28), #040a1e 65%)';
+});
+</script>
+</body>
 </html>
