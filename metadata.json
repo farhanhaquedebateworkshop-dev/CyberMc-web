@@ -1,0 +1,6 @@
+{
+  "name": "CyberMc",
+  "description": "Survival, SMP, and Skyblock Minecraft server with transparent ranks, cosmetic points, fair rules, and Google Pay, Crypto, and Tebex checkout configuration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
