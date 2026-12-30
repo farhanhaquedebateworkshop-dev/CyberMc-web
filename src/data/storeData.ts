@@ -23,10 +23,10 @@ export const SERVER_INFO = {
 };
 
 export const IMAGES = {
-  heroCitadel: '/src/assets/images/hero_cybermc_citadel_1798604036869.jpg',
-  survivalSmp: '/src/assets/images/world_survival_smp_1798604039859.jpg',
-  skyblockIsland: '/src/assets/images/world_skyblock_island_1798604038548.jpg',
-  citadelInterior: '/src/assets/images/world_citadel_interior_1798604040000.jpg',
+  heroCitadel: `${import.meta.env.BASE_URL}src/assets/images/hero_cybermc_citadel_1798604036869.jpg`,
+  survivalSmp: `${import.meta.env.BASE_URL}src/assets/images/world_survival_smp_1798604039859.jpg`,
+  skyblockIsland: `${import.meta.env.BASE_URL}src/assets/images/world_skyblock_island_1798604038548.jpg`,
+  citadelInterior: `${import.meta.env.BASE_URL}src/assets/images/world_citadel_interior_1798604040000.jpg`,
 };
 
 export const CURRENCY_RATES: Record<CurrencyCode, { symbol: string; rate: number; label: string }> = {
